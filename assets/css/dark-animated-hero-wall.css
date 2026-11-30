@@ -260,6 +260,30 @@ a.foundation-inkfire-wall__tile:focus-visible {
 }
 
 /* Laptop widths: keep the wall clear of the headline and trust row. */
+/* Desktop: keep the copy in the left column so it never runs over the tiles. */
+@media (min-width: 1025px) {
+    .foundation-inkfire-splash--work-wall {
+        --foundation-inkfire-wall-copy-width: min(40rem, 40vw);
+    }
+
+    .foundation-inkfire-splash--work-wall .foundation-inkfire-meta-row,
+    .foundation-inkfire-splash--work-wall .foundation-inkfire-headline,
+    .foundation-inkfire-splash--work-wall .foundation-inkfire-subhead,
+    .foundation-inkfire-splash--work-wall .foundation-inkfire-action-row {
+        max-width: var(--foundation-inkfire-wall-copy-width) !important;
+    }
+
+    .foundation-inkfire-splash--work-wall .foundation-inkfire-headline {
+        font-size: clamp(2.75rem, 4vw, 4.6rem);
+        text-wrap: balance;
+    }
+
+    .foundation-inkfire-splash--work-wall .foundation-inkfire-action-row,
+    .foundation-inkfire-splash--work-wall .foundation-inkfire-button-row {
+        flex-wrap: wrap;
+    }
+}
+
 @media (min-width: 1025px) and (max-width: 1320px) {
     .foundation-inkfire-wall {
         right: -44%;
