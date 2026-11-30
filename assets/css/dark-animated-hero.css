@@ -459,6 +459,45 @@
     justify-content: center;
 }
 
+.foundation-inkfire-after-actions {
+    flex: 0 0 100%;
+    margin: 0;
+    color: #d7d8e3;
+    font-size: 1rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.foundation-inkfire-splash--align-left .foundation-inkfire-after-actions {
+    text-align: left;
+}
+
+.foundation-inkfire-after-actions > :first-child { margin-top: 0; }
+.foundation-inkfire-after-actions > :last-child { margin-bottom: 0; }
+
+.foundation-inkfire-after-actions p {
+    margin: 0 0 12px;
+}
+
+.foundation-inkfire-after-actions strong {
+    color: #ffffff;
+}
+
+.foundation-inkfire-after-actions ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: .92rem;
+    color: #b8bacb;
+}
+
+.foundation-inkfire-hero--center .foundation-inkfire-after-actions ul {
+    justify-content: center;
+}
+
 .foundation-inkfire-button-row {
     display: flex;
     align-items: center;
@@ -2290,4 +2329,24 @@
     .foundation-inkfire-brand img {
         margin-bottom: 0px !important;
     }
+}
+
+/* Links inside the eyebrow (e.g. a hand-written breadcrumb) and the note below the buttons. */
+.foundation-inkfire-eyebrow a,
+.foundation-inkfire-after-actions a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.foundation-inkfire-eyebrow a:hover,
+.foundation-inkfire-after-actions a:hover {
+    color: #ffffff;
+}
+
+.foundation-inkfire-eyebrow a:focus-visible,
+.foundation-inkfire-after-actions a:focus-visible {
+    outline: 2px solid #F18E5C;
+    outline-offset: 3px;
+    border-radius: 4px;
 }

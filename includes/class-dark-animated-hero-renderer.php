@@ -407,6 +407,7 @@ final class Dark_Animated_Hero_Renderer {
 			'wall_label'       => '',
 			'wall_pause_text'  => '',
 			'wall_tiles'       => array(),
+			'after_actions_html' => '',
 		);
 
 		$a = wp_parse_args( $atts, $defaults );
@@ -428,6 +429,7 @@ final class Dark_Animated_Hero_Renderer {
 		$kicker_html      = self::normalize_icon_markup( self::replace_tokens( $a['kicker_html'], $token_context ) );
 		$subhead_html     = self::normalize_icon_markup( self::replace_tokens( $a['subhead'], $token_context ) );
 		$eyebrow_html     = self::normalize_icon_markup( self::replace_tokens( $a['eyebrow'], $token_context ) );
+		$after_actions_html = '' !== trim( (string) $a['after_actions_html'] ) ? do_shortcode( self::replace_tokens( (string) $a['after_actions_html'], $token_context ) ) : '';
 		$raw_glass_breadcrumb_html = self::render_glass_breadcrumb( $preset_key );
 		$breadcrumb_position = self::resolve_breadcrumb_position( $preset_key, isset( $a['breadcrumb_position'] ) ? (string) $a['breadcrumb_position'] : '', $default_preset );
 		$glass_breadcrumb_html = 'hidden' === $breadcrumb_position ? '' : $raw_glass_breadcrumb_html;
@@ -715,6 +717,12 @@ final class Dark_Animated_Hero_Renderer {
 
 							<?php if ( '' !== $project_team_markup ) : ?>
 								<?php echo wp_kses_post( $project_team_markup ); ?>
+							<?php endif; ?>
+
+							<?php if ( '' !== trim( wp_strip_all_tags( $after_actions_html ) ) ) : ?>
+								<div class="foundation-inkfire-after-actions">
+									<?php echo self::kses_hero_html( $after_actions_html ); ?>
+								</div>
 							<?php endif; ?>
 						</div>
 					<?php endif; ?>

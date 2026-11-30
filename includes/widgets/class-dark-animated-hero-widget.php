@@ -144,6 +144,18 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'after_actions_html',
+			array(
+				'label'       => esc_html__( 'Note Below Buttons', 'foundation-elementor-plus' ),
+				'type'        => Controls_Manager::TEXTAREA,
+				'rows'        => 4,
+				'label_block' => true,
+				'dynamic'     => array( 'active' => true ),
+				'description' => esc_html__( 'Optional. Shown under the buttons, e.g. a price line or awards. HTML and shortcodes allowed.', 'foundation-elementor-plus' ),
+			)
+		);
+
+		$this->add_control(
 			'features',
 			array(
 				'label'       => esc_html__( 'Feature Pills Override', 'foundation-elementor-plus' ),
@@ -1193,6 +1205,7 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 			'h1_html',
 			'kicker_html',
 			'subhead',
+			'after_actions_html',
 			'btn_text',
 			'btn_url',
 			'secondary_text',

@@ -269,7 +269,8 @@ a.foundation-inkfire-wall__tile:focus-visible {
     .foundation-inkfire-splash--work-wall .foundation-inkfire-meta-row,
     .foundation-inkfire-splash--work-wall .foundation-inkfire-headline,
     .foundation-inkfire-splash--work-wall .foundation-inkfire-subhead,
-    .foundation-inkfire-splash--work-wall .foundation-inkfire-action-row {
+    .foundation-inkfire-splash--work-wall .foundation-inkfire-action-row,
+    .foundation-inkfire-splash--work-wall .foundation-inkfire-after-actions {
         max-width: var(--foundation-inkfire-wall-copy-width) !important;
     }
 
