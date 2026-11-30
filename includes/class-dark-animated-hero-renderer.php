@@ -417,6 +417,11 @@ final class Dark_Animated_Hero_Renderer {
 		$preset_slug      = str_replace( '_', '-', $preset_key );
 		$size             = in_array( (string) $a['size'], array( 'full', 'compact' ), true ) ? (string) $a['size'] : $default_preset['size'];
 		$align            = in_array( (string) $a['align'], array( 'center', 'left' ), true ) ? (string) $a['align'] : $default_preset['align'];
+
+		// Work wall sits on the right, so copy defaults to left unless the editor chose an alignment.
+		if ( 'work_wall' === (string) $a['background_mode'] && ( ! is_array( $atts ) || empty( $atts['align'] ) ) ) {
+			$align = 'left';
+		}
 		$content_vertical_align = in_array( (string) $a['content_vertical_align'], array( 'flex-start', 'center', 'flex-end' ), true ) ? (string) $a['content_vertical_align'] : ( isset( $default_preset['content_vertical_align'] ) ? (string) $default_preset['content_vertical_align'] : 'center' );
 		$height_strategy  = in_array( (string) $a['height_strategy'], array( 'preset', 'viewport', 'viewport_offset', 'content' ), true ) ? (string) $a['height_strategy'] : ( isset( $default_preset['height_strategy'] ) ? (string) $default_preset['height_strategy'] : 'preset' );
 		$headline_html    = self::normalize_icon_markup( self::replace_tokens( $a['h1_html'], $token_context ) );
