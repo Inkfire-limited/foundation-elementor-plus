@@ -403,6 +403,11 @@ final class Dark_Animated_Hero_Renderer {
 			'blog_post_author_avatar_url' => isset( $default_preset['blog_post_author_avatar_url'] ) ? (string) $default_preset['blog_post_author_avatar_url'] : '',
 			'blog_post_author_link_url' => isset( $default_preset['blog_post_author_link_url'] ) ? (string) $default_preset['blog_post_author_link_url'] : '',
 			'class'            => '',
+			'background_mode'  => 'splash',
+			'wall_label'       => '',
+			'wall_pause_text'  => '',
+			'wall_tiles'       => array(),
+			'after_actions_html' => '',
 		);
 
 		$a = wp_parse_args( $atts, $defaults );
@@ -413,12 +418,18 @@ final class Dark_Animated_Hero_Renderer {
 		$preset_slug      = str_replace( '_', '-', $preset_key );
 		$size             = in_array( (string) $a['size'], array( 'full', 'compact' ), true ) ? (string) $a['size'] : $default_preset['size'];
 		$align            = in_array( (string) $a['align'], array( 'center', 'left' ), true ) ? (string) $a['align'] : $default_preset['align'];
+
+		// Work wall sits on the right, so copy defaults to left unless the editor chose an alignment.
+		if ( 'work_wall' === (string) $a['background_mode'] && ( ! is_array( $atts ) || empty( $atts['align'] ) ) ) {
+			$align = 'left';
+		}
 		$content_vertical_align = in_array( (string) $a['content_vertical_align'], array( 'flex-start', 'center', 'flex-end' ), true ) ? (string) $a['content_vertical_align'] : ( isset( $default_preset['content_vertical_align'] ) ? (string) $default_preset['content_vertical_align'] : 'center' );
 		$height_strategy  = in_array( (string) $a['height_strategy'], array( 'preset', 'viewport', 'viewport_offset', 'content' ), true ) ? (string) $a['height_strategy'] : ( isset( $default_preset['height_strategy'] ) ? (string) $default_preset['height_strategy'] : 'preset' );
 		$headline_html    = self::normalize_icon_markup( self::replace_tokens( $a['h1_html'], $token_context ) );
 		$kicker_html      = self::normalize_icon_markup( self::replace_tokens( $a['kicker_html'], $token_context ) );
 		$subhead_html     = self::normalize_icon_markup( self::replace_tokens( $a['subhead'], $token_context ) );
 		$eyebrow_html     = self::normalize_icon_markup( self::replace_tokens( $a['eyebrow'], $token_context ) );
+		$after_actions_html = '' !== trim( (string) $a['after_actions_html'] ) ? do_shortcode( self::replace_tokens( (string) $a['after_actions_html'], $token_context ) ) : '';
 		$raw_glass_breadcrumb_html = self::render_glass_breadcrumb( $preset_key );
 		$breadcrumb_position = self::resolve_breadcrumb_position( $preset_key, isset( $a['breadcrumb_position'] ) ? (string) $a['breadcrumb_position'] : '', $default_preset );
 		$glass_breadcrumb_html = 'hidden' === $breadcrumb_position ? '' : $raw_glass_breadcrumb_html;
@@ -482,6 +493,15 @@ final class Dark_Animated_Hero_Renderer {
 			$class_names[] = sanitize_html_class( (string) $a['class'] );
 		}
 
+		$work_wall_markup = 'work_wall' === (string) $a['background_mode']
+			? self::render_work_wall( is_array( $a['wall_tiles'] ) ? $a['wall_tiles'] : array(), (string) $a['wall_label'], (string) $a['wall_pause_text'] )
+			: '';
+		$has_work_wall    = '' !== $work_wall_markup;
+
+		if ( $has_work_wall ) {
+			$class_names[] = 'foundation-inkfire-splash--work-wall';
+		}
+
 		$section_id    = 'foundation-inkfire-hero-' . wp_unique_id();
 		$vertical_align_slug = str_replace( '-', '_', $content_vertical_align );
 		$hero_classes  = 'foundation-inkfire-hero foundation-inkfire-hero--' . $align . ' foundation-inkfire-hero--' . $size . ' foundation-inkfire-hero--v-' . sanitize_html_class( $vertical_align_slug );
@@ -494,7 +514,18 @@ final class Dark_Animated_Hero_Renderer {
 		$has_blog_post_meta = '' !== trim( wp_strip_all_tags( $blog_post_meta_markup ) );
 		$has_blog_post_author = '' !== trim( wp_strip_all_tags( $blog_post_author_markup ) );
 		$needs_icon_fonts = self::markup_uses_fontawesome( $eyebrow_html . ' ' . $kicker_html . ' ' . $headline_html . ' ' . $subhead_html );
-		self::enqueue_assets( $resolved_palette, $needs_icon_fonts );
+		if ( $has_work_wall ) {
+			// The wall replaces the fluid canvas, so the WebGL scripts are not needed.
+			wp_enqueue_style( 'foundation-elementor-plus-dark-animated-hero' );
+			wp_enqueue_style( 'foundation-elementor-plus-dark-animated-hero-wall' );
+			wp_enqueue_script( 'foundation-elementor-plus-dark-animated-hero-wall' );
+
+			if ( $needs_icon_fonts ) {
+				self::enqueue_icon_fonts();
+			}
+		} else {
+			self::enqueue_assets( $resolved_palette, $needs_icon_fonts );
+		}
 
 		ob_start();
 		?>
@@ -509,8 +540,10 @@ final class Dark_Animated_Hero_Renderer {
 			aria-describedby="<?php echo esc_attr( $section_id . '-subhead' ); ?>"
 			style="<?php echo esc_attr( $inline_styles ); ?>"
 		>
-			<canvas class="foundation-inkfire-splash__canvas" aria-hidden="true" role="presentation"></canvas>
-			<div class="foundation-inkfire-splash__mask" aria-hidden="true"></div>
+			<?php if ( ! $has_work_wall ) : ?>
+				<canvas class="foundation-inkfire-splash__canvas" aria-hidden="true" role="presentation"></canvas>
+				<div class="foundation-inkfire-splash__mask" aria-hidden="true"></div>
+			<?php endif; ?>
 
 			<div class="<?php echo esc_attr( $hero_classes ); ?>">
 				<div class="foundation-inkfire-hero__inner">
@@ -685,6 +718,12 @@ final class Dark_Animated_Hero_Renderer {
 							<?php if ( '' !== $project_team_markup ) : ?>
 								<?php echo wp_kses_post( $project_team_markup ); ?>
 							<?php endif; ?>
+
+							<?php if ( '' !== trim( wp_strip_all_tags( $after_actions_html ) ) ) : ?>
+								<div class="foundation-inkfire-after-actions">
+									<?php echo self::kses_hero_html( $after_actions_html ); ?>
+								</div>
+							<?php endif; ?>
 						</div>
 					<?php endif; ?>
 
@@ -699,10 +738,182 @@ final class Dark_Animated_Hero_Renderer {
 					<?php endif; ?>
 				</div>
 			</div>
+
+			<?php if ( $has_work_wall ) : ?>
+				<?php echo $work_wall_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in render_work_wall(). ?>
+			<?php endif; ?>
 		</section>
 		<?php
 
 		return ob_get_clean();
+	}
+
+	/**
+	 * Work wall background: three columns of tiles drifting in a tilted plane.
+	 *
+	 * Each column is printed twice for a seamless loop. Only the first copy is
+	 * exposed to assistive technology and the keyboard; the copy is aria-hidden,
+	 * not focusable and lazy-loaded.
+	 *
+	 * @param array  $tiles      Normalised tiles (see the widget's map_wall_tiles()).
+	 * @param string $label      Accessible name for the wall.
+	 * @param string $pause_text Visible text of the pause button.
+	 * @return string
+	 */
+	private static function render_work_wall( array $tiles, $label = '', $pause_text = '' ) {
+		$tiles = array_values(
+			array_filter(
+				$tiles,
+				static function ( $tile ) {
+					return is_array( $tile ) && ( ! empty( $tile['image_id'] ) || ! empty( $tile['image'] ) );
+				}
+			)
+		);
+
+		if ( empty( $tiles ) ) {
+			return '';
+		}
+
+		$columns = array( 1 => array(), 2 => array(), 3 => array() );
+		$next    = 1;
+
+		foreach ( $tiles as $tile ) {
+			$column = isset( $tile['column'] ) ? (int) $tile['column'] : 0;
+
+			if ( $column < 1 || $column > 3 ) {
+				$column = $next;
+				$next   = 3 === $next ? 1 : $next + 1;
+			}
+
+			$columns[ $column ][] = $tile;
+		}
+
+		// Each half of a column must be taller than the wall, or a gap shows at the end of the loop.
+		// Short columns borrow tiles from the full list, starting at a different point per column.
+		$min_per_column = 4;
+		$total          = count( $tiles );
+
+		foreach ( $columns as $index => $column_tiles ) {
+			$offset = $index * 3;
+			$guard  = 0;
+
+			// Prefer tiles this column doesn't already show, so the same image never sits twice in a row.
+			while ( count( $columns[ $index ] ) < $min_per_column && $guard < $total * 2 ) {
+				$candidate = $tiles[ ( $offset + $guard ) % $total ];
+				$is_new    = ! in_array( $candidate, $columns[ $index ], true );
+
+				if ( $is_new || $guard >= $total ) {
+					$columns[ $index ][] = $candidate;
+				}
+
+				++$guard;
+			}
+		}
+
+		$label      = '' !== trim( $label ) ? $label : __( 'Websites we have built', 'foundation-elementor-plus' );
+		$pause_text = '' !== trim( $pause_text ) ? $pause_text : __( 'Pause motion', 'foundation-elementor-plus' );
+
+		ob_start();
+		?>
+		<button type="button" class="foundation-inkfire-wall__toggle" aria-pressed="false" data-foundation-inkfire-wall-toggle>
+			<span class="foundation-inkfire-wall__toggle-icon" aria-hidden="true"></span>
+			<span class="foundation-inkfire-wall__toggle-text"><?php echo esc_html( $pause_text ); ?></span>
+		</button>
+		<div class="foundation-inkfire-wall" role="group" aria-label="<?php echo esc_attr( $label ); ?>" data-foundation-inkfire-wall>
+			<div class="foundation-inkfire-wall__plane">
+				<?php foreach ( $columns as $index => $column_tiles ) : ?>
+					<div class="foundation-inkfire-wall__col foundation-inkfire-wall__col--<?php echo (int) $index; ?>">
+						<ul class="foundation-inkfire-wall__list">
+							<?php foreach ( $column_tiles as $tile ) : ?>
+								<?php echo self::render_work_wall_tile( $tile, false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<?php endforeach; ?>
+						</ul>
+						<ul class="foundation-inkfire-wall__list" aria-hidden="true">
+							<?php foreach ( $column_tiles as $tile ) : ?>
+								<?php echo self::render_work_wall_tile( $tile, true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<?php endforeach; ?>
+						</ul>
+					</div>
+				<?php endforeach; ?>
+			</div>
+		</div>
+		<?php
+
+		return ob_get_clean();
+	}
+
+	/**
+	 * One wall tile.
+	 *
+	 * @param array $tile      Tile data.
+	 * @param bool  $is_clone  True for the duplicate copy used for the loop.
+	 * @return string
+	 */
+	private static function render_work_wall_tile( array $tile, $is_clone ) {
+		$type     = isset( $tile['type'] ) && in_array( $tile['type'], array( 'site', 'brand', 'photo', 'logo' ), true ) ? $tile['type'] : 'site';
+		$label    = isset( $tile['label'] ) ? (string) $tile['label'] : '';
+		$url      = isset( $tile['url'] ) ? (string) $tile['url'] : '';
+		$url_text = isset( $tile['url_text'] ) ? (string) $tile['url_text'] : '';
+		$image_id = isset( $tile['image_id'] ) ? (int) $tile['image_id'] : 0;
+		$src      = isset( $tile['image'] ) ? (string) $tile['image'] : '';
+		$width    = 0;
+		$height   = 0;
+
+		if ( $image_id ) {
+			// Tiles render at most ~450px wide, so 768px covers 2x screens without loading full-size files.
+			$image = wp_get_attachment_image_src( $image_id, 'medium_large' );
+
+			if ( $image ) {
+				$src    = (string) $image[0];
+				$width  = (int) $image[1];
+				$height = (int) $image[2];
+			}
+		}
+
+		if ( '' === $src ) {
+			return '';
+		}
+
+		$tag   = '' !== $url ? 'a' : 'div';
+		$attrs = 'class="foundation-inkfire-wall__tile foundation-inkfire-wall__tile--' . esc_attr( $type ) . '"';
+
+		if ( 'a' === $tag ) {
+			$attrs .= ' href="' . esc_url( $url ) . '"';
+
+			if ( ! empty( $tile['external'] ) ) {
+				$attrs .= ' target="_blank" rel="noopener"';
+			}
+
+			if ( $is_clone ) {
+				$attrs .= ' tabindex="-1"';
+			}
+		}
+
+		$img_attrs = 'src="' . esc_url( $src ) . '" alt="" decoding="async" draggable="false"';
+		$img_attrs .= $is_clone ? ' loading="lazy"' : ' loading="eager"';
+
+		if ( $width && $height ) {
+			$img_attrs .= ' width="' . $width . '" height="' . $height . '"';
+		}
+
+		$html  = '<li class="foundation-inkfire-wall__item">';
+		$html .= '<' . $tag . ' ' . $attrs . '>';
+
+		if ( 'site' === $type ) {
+			$html .= '<span class="foundation-inkfire-wall__bar" aria-hidden="true"><i></i><i></i><i></i>';
+			$html .= '' !== $url_text ? '<b>' . esc_html( $url_text ) . '</b>' : '';
+			$html .= '</span>';
+		}
+
+		$html .= '<img ' . $img_attrs . '>';
+
+		if ( '' !== $label ) {
+			$html .= '<span class="foundation-inkfire-wall__name">' . esc_html( $label ) . '</span>';
+		}
+
+		$html .= '</' . $tag . '></li>';
+
+		return $html;
 	}
 
 	private static function get_preset_config( $preset_key ) {
