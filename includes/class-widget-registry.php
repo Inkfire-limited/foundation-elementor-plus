@@ -74,6 +74,11 @@ final class Widget_Registry {
 				'title'       => 'Foundation Team Loop',
 				'description' => 'Filterable team member loop with glass staff cards, department views, hierarchy ordering, and an optional live-roles feature card.',
 			),
+			'foundation-team-deck' => array(
+				'class'       => Widgets\Team_Deck_Widget::class,
+				'title'       => 'Foundation Team Deck',
+				'description' => 'Intro column with person chips and a shuffle button next to an animated stack of team cards.',
+			),
 			'foundation-inkfire-linktree' => array(
 				'class'       => Widgets\Inkfire_Linktree_Widget::class,
 				'title'       => 'Inkfire Linktree',
@@ -112,6 +117,7 @@ final class Widget_Registry {
 		require_once FOUNDATION_ELEMENTOR_PLUS_PATH . 'includes/widgets/class-live-roles-widget.php';
 		require_once FOUNDATION_ELEMENTOR_PLUS_PATH . 'includes/widgets/class-live-events-widget.php';
 		require_once FOUNDATION_ELEMENTOR_PLUS_PATH . 'includes/widgets/class-team-loop-widget.php';
+		require_once FOUNDATION_ELEMENTOR_PLUS_PATH . 'includes/widgets/class-team-deck-widget.php';
 		require_once FOUNDATION_ELEMENTOR_PLUS_PATH . 'includes/widgets/class-inkfire-linktree-widget.php';
 		require_once FOUNDATION_ELEMENTOR_PLUS_PATH . 'includes/widgets/class-rubiks-gallery-widget.php';
 		require_once FOUNDATION_ELEMENTOR_PLUS_PATH . 'includes/widgets/class-sender-newsletter-widget.php';
@@ -156,6 +162,7 @@ final class Widget_Registry {
 				'foundation-elementor-plus-live-roles'       => 'assets/css/live-roles.css',
 				'foundation-elementor-plus-live-events'      => 'assets/css/live-events.css',
 				'foundation-elementor-plus-team-loop'        => 'assets/css/team-loop.css',
+				'foundation-elementor-plus-team-deck'        => 'assets/css/team-deck.css',
 				'foundation-elementor-plus-rubiks-gallery'   => 'assets/css/rubiks-gallery.css',
 				'foundation-elementor-plus-sender-newsletter' => 'assets/css/sender-newsletter.css',
 			),
@@ -178,6 +185,7 @@ final class Widget_Registry {
 				'foundation-elementor-plus-live-roles'       => array( 'path' => 'assets/js/reliable/live-roles.js', 'deps' => array( 'foundation-elementor-plus-runtime' ) ),
 				'foundation-elementor-plus-live-events'      => array( 'path' => 'assets/js/reliable/live-events.js', 'deps' => array( 'foundation-elementor-plus-runtime' ) ),
 				'foundation-elementor-plus-team-loop'        => array( 'path' => 'assets/js/reliable/team-loop.js', 'deps' => array( 'foundation-elementor-plus-runtime' ) ),
+				'foundation-elementor-plus-team-deck'        => array( 'path' => 'assets/js/reliable/team-deck.js', 'deps' => array( 'foundation-elementor-plus-runtime' ) ),
 				'foundation-elementor-plus-rubiks-gallery'   => array(
 					'path' => 'assets/js/reliable/rubiks-gallery.js',
 					'deps' => array( 'foundation-elementor-plus-lottie', 'foundation-elementor-plus-runtime' ),
