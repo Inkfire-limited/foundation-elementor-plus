@@ -145,6 +145,7 @@ final class Widget_Registry {
 			'styles'  => array(
 				'foundation-elementor-plus-reliability' => 'assets/css/frontend-reliability.css',
 				'foundation-elementor-plus-dark-animated-hero' => 'assets/css/dark-animated-hero.css',
+				'foundation-elementor-plus-dark-animated-hero-wall' => 'assets/css/dark-animated-hero-wall.css',
 				'foundation-elementor-plus-mobile-header' => 'assets/css/mobile-header.css',
 				'foundation-elementor-plus-selector-stack' => 'assets/css/selector-stack.css',
 				'foundation-elementor-plus-y-hero'         => 'assets/css/y-hero.css',
@@ -167,6 +168,7 @@ final class Widget_Registry {
 					'path' => 'assets/js/dark-animated-hero.js',
 					'deps' => array( 'foundation-elementor-plus-fluid-core' ),
 				),
+				'foundation-elementor-plus-dark-animated-hero-wall' => 'assets/js/dark-animated-hero-wall.js',
 				'foundation-elementor-plus-mobile-header' => array( 'path' => 'assets/js/reliable/mobile-header.js', 'deps' => array( 'foundation-elementor-plus-runtime' ) ),
 				'foundation-elementor-plus-selector-stack' => array( 'path' => 'assets/js/reliable/selector-stack.js', 'deps' => array( 'foundation-elementor-plus-runtime' ) ),
 				'foundation-elementor-plus-y-hero'         => array( 'path' => 'assets/js/reliable/y-hero.js', 'deps' => array( 'foundation-elementor-plus-runtime' ) ),

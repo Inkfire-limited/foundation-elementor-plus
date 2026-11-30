@@ -1,0 +1,345 @@
+/**
+ * Dark Animated Hero: "work wall" background mode.
+ *
+ * A tilted wall of real Inkfire work drifts behind the headline.
+ * Desktop: the wall sits behind the copy on the right, under an ink scrim.
+ * Tablet and phone: the wall moves below the copy and is clipped with a fade mask.
+ * Motion: CSS only, 62-84s loops, pauses on hover/focus, has a Pause button,
+ * and is still with prefers-reduced-motion.
+ */
+
+.foundation-inkfire-splash--work-wall {
+    --foundation-inkfire-wall-gap: 26px;
+    --foundation-inkfire-wall-radius: 22px;
+    --foundation-inkfire-wall-ink: 19, 20, 31;
+}
+
+/* Ink scrim so the headline always reads over the wall. */
+.foundation-inkfire-splash--work-wall::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, rgba(var(--foundation-inkfire-wall-ink), .97) 0%, rgba(var(--foundation-inkfire-wall-ink), .92) 40%, rgba(var(--foundation-inkfire-wall-ink), .55) 56%, rgba(var(--foundation-inkfire-wall-ink), 0) 74%),
+        linear-gradient(0deg, rgba(var(--foundation-inkfire-wall-ink), .9) 0%, transparent 22%);
+}
+
+.foundation-inkfire-splash--work-wall .foundation-inkfire-hero {
+    z-index: 3;
+}
+
+.foundation-inkfire-wall {
+    position: absolute;
+    z-index: 1;
+    top: -18%;
+    right: -24%;
+    width: 78vw;
+    height: 140%;
+    pointer-events: none;
+}
+
+.foundation-inkfire-wall__plane {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--foundation-inkfire-wall-gap);
+    transform: perspective(1800px) rotateX(24deg) rotateY(-16deg) rotateZ(10deg);
+    transform-origin: 60% 40%;
+    pointer-events: auto;
+}
+
+/* Two identical lists per column. Spacing uses margins (not gap) so that
+   translateY(-50%) lands exactly on the start of the copy: a seamless loop. */
+.foundation-inkfire-wall__col {
+    display: flex;
+    flex-direction: column;
+    animation: foundation-inkfire-wall-up 70s linear infinite;
+    will-change: transform;
+}
+
+.foundation-inkfire-wall__col--2 {
+    animation-name: foundation-inkfire-wall-down;
+    animation-duration: 84s;
+    margin-top: -40%;
+}
+
+.foundation-inkfire-wall__col--3 {
+    animation-duration: 62s;
+    margin-top: -15%;
+}
+
+@keyframes foundation-inkfire-wall-up {
+    from { transform: translateY(0); }
+    to { transform: translateY(-50%); }
+}
+
+@keyframes foundation-inkfire-wall-down {
+    from { transform: translateY(-50%); }
+    to { transform: translateY(0); }
+}
+
+.foundation-inkfire-wall:hover .foundation-inkfire-wall__col,
+.foundation-inkfire-wall:focus-within .foundation-inkfire-wall__col,
+.foundation-inkfire-splash--work-wall.is-wall-paused .foundation-inkfire-wall__col,
+.foundation-inkfire-splash--work-wall.is-wall-offscreen .foundation-inkfire-wall__col {
+    animation-play-state: paused;
+}
+
+.foundation-inkfire-wall__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.foundation-inkfire-wall__item {
+    margin: 0 0 var(--foundation-inkfire-wall-gap);
+    padding: 0;
+}
+
+.foundation-inkfire-wall__tile {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--foundation-inkfire-wall-radius);
+    border: 1px solid rgba(255, 255, 255, .12);
+    background: #1C1D2D;
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, .45);
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease;
+}
+
+a.foundation-inkfire-wall__tile:hover,
+a.foundation-inkfire-wall__tile:focus-visible {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, .55), 0 0 0 2px #FBCCBF;
+}
+
+a.foundation-inkfire-wall__tile:focus-visible {
+    outline: 3px solid #FBCCBF;
+    outline-offset: 3px;
+}
+
+.foundation-inkfire-wall__bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 12px;
+    background: #23243A;
+}
+
+.foundation-inkfire-wall__bar i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #FF5F57;
+}
+
+.foundation-inkfire-wall__bar i:nth-child(2) { background: #FEBC2E; }
+.foundation-inkfire-wall__bar i:nth-child(3) { background: #28C840; }
+
+.foundation-inkfire-wall__bar b {
+    margin-left: 8px;
+    overflow: hidden;
+    color: #B9BCCB;
+    font-size: .72rem;
+    font-weight: 400;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.foundation-inkfire-wall__tile img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+}
+
+.foundation-inkfire-wall__tile--brand img { aspect-ratio: 5 / 4; object-position: center; }
+.foundation-inkfire-wall__tile--photo img { aspect-ratio: 4 / 5; object-position: center 30%; }
+
+.foundation-inkfire-wall__tile--logo {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    padding: 2rem;
+    background:
+        radial-gradient(circle at 20% 10%, rgba(7, 160, 121, .25), transparent 55%),
+        linear-gradient(160deg, #23243A, #171826);
+}
+
+.foundation-inkfire-wall__tile--logo img {
+    width: auto;
+    max-width: 78%;
+    max-height: 64px;
+    aspect-ratio: auto;
+    object-fit: contain;
+    opacity: .92;
+}
+
+/* Label: visible on hover and focus; always in the accessibility tree. */
+.foundation-inkfire-wall__name {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: .4rem .8rem;
+    border-radius: 999px;
+    background: rgba(var(--foundation-inkfire-wall-ink), .85);
+    color: #ffffff;
+    font-family: "Montserrat", sans-serif;
+    font-size: .85rem;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .25s ease, transform .25s ease;
+}
+
+.foundation-inkfire-wall__tile:hover .foundation-inkfire-wall__name,
+.foundation-inkfire-wall__tile:focus-visible .foundation-inkfire-wall__name {
+    opacity: 1;
+    transform: none;
+}
+
+/* Pause motion button (WCAG 2.2.2). 44px target. */
+.foundation-inkfire-wall__toggle {
+    position: absolute;
+    z-index: 4;
+    right: 36px;
+    bottom: 2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    padding: .5rem 1rem;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 999px;
+    background: rgba(var(--foundation-inkfire-wall-ink), .6);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: #D7D8E3;
+    font-size: .85rem;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.foundation-inkfire-wall__toggle:hover {
+    border-color: rgba(255, 255, 255, .4);
+    color: #ffffff;
+}
+
+.foundation-inkfire-wall__toggle:focus-visible {
+    outline: 3px solid #FBCCBF;
+    outline-offset: 3px;
+}
+
+/* Pause icon (two bars); becomes a play triangle when pressed. */
+.foundation-inkfire-wall__toggle-icon {
+    width: 10px;
+    height: 12px;
+    border-left: 3px solid currentColor;
+    border-right: 3px solid currentColor;
+}
+
+.foundation-inkfire-wall__toggle[aria-pressed="true"] .foundation-inkfire-wall__toggle-icon {
+    width: 0;
+    height: 0;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-left: 10px solid currentColor;
+    border-right: 0;
+}
+
+.foundation-inkfire-wall__toggle[aria-pressed="true"] {
+    border-color: rgba(251, 204, 191, .6);
+    color: #ffffff;
+}
+
+/* Laptop widths: keep the wall clear of the headline and trust row. */
+@media (min-width: 1025px) and (max-width: 1320px) {
+    .foundation-inkfire-wall {
+        right: -44%;
+        width: 92vw;
+    }
+
+    .foundation-inkfire-splash--work-wall::after {
+        background:
+            linear-gradient(90deg, rgba(var(--foundation-inkfire-wall-ink), .98) 0%, rgba(var(--foundation-inkfire-wall-ink), .95) 50%, rgba(var(--foundation-inkfire-wall-ink), .6) 64%, rgba(var(--foundation-inkfire-wall-ink), 0) 82%),
+            linear-gradient(0deg, rgba(var(--foundation-inkfire-wall-ink), .9) 0%, transparent 22%);
+    }
+}
+
+/* Tablet and phone: the wall sits below the copy, not behind it. */
+@media (max-width: 1024px) {
+    .foundation-inkfire-splash--work-wall {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .foundation-inkfire-splash--work-wall::after {
+        background: linear-gradient(0deg, rgba(var(--foundation-inkfire-wall-ink), .9) 0%, transparent 18%);
+    }
+
+    .foundation-inkfire-splash--work-wall .foundation-inkfire-hero {
+        order: 1;
+        padding-bottom: 0;
+    }
+
+    .foundation-inkfire-wall {
+        order: 2;
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 150vw;
+        height: 480px;
+        margin: 3rem 0 0 -25vw;
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+        mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+    }
+
+    .foundation-inkfire-wall__toggle {
+        order: 3;
+    }
+}
+
+@media (max-width: 720px) {
+    .foundation-inkfire-splash--work-wall {
+        --foundation-inkfire-wall-gap: 14px;
+    }
+
+    .foundation-inkfire-wall {
+        width: 190vw;
+        height: 380px;
+        margin-top: 2.2rem;
+        margin-left: -45vw;
+    }
+
+    .foundation-inkfire-wall__plane {
+        transform: perspective(1400px) rotateX(22deg) rotateY(-10deg) rotateZ(9deg);
+    }
+
+    .foundation-inkfire-wall__toggle {
+        right: 16px;
+        bottom: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .foundation-inkfire-wall__col {
+        animation: none;
+    }
+
+    .foundation-inkfire-wall__toggle {
+        display: none;
+    }
+
+    .foundation-inkfire-wall__tile,
+    .foundation-inkfire-wall__name {
+        transition: none;
+    }
+}
