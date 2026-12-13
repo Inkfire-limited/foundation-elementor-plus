@@ -46,8 +46,10 @@
     margin: 1.4rem 0 0;
     color: inherit;
     font-size: clamp(2.2rem, 4vw, 3.4rem);
-    line-height: 1.06;
+    font-weight: 700;
+    line-height: 1.04;
     letter-spacing: -.045em;
+    text-wrap: balance;
 }
 
 .foundation-team-deck__grad {
@@ -93,9 +95,12 @@
     transition: background-color .25s ease, color .25s ease, transform .2s ease;
 }
 
-.foundation-team-deck__chip img {
+.foundation-team-deck .foundation-team-deck__chip img {
+    display: block;
     width: 36px;
     height: 36px;
+    max-width: none;
+    aspect-ratio: 1;
     border-radius: 50%;
     object-fit: cover;
     flex: none;
