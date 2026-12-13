@@ -409,6 +409,7 @@ final class Dark_Animated_Hero_Renderer {
 			'wall_tiles'       => array(),
 			'after_actions_html' => '',
 			'headline_length'  => '',
+			'primary_button_style' => '',
 		);
 
 		$a = wp_parse_args( $atts, $defaults );
@@ -501,6 +502,12 @@ final class Dark_Animated_Hero_Renderer {
 
 		if ( $has_work_wall ) {
 			$class_names[] = 'foundation-inkfire-splash--work-wall';
+		}
+
+		$primary_is_green = 'green' === (string) $a['primary_button_style'];
+
+		if ( $primary_is_green ) {
+			$class_names[] = 'foundation-inkfire-splash--btn-green';
 		}
 
 		if ( in_array( (string) $a['headline_length'], array( 'long', 'xlong' ), true ) ) {
@@ -701,7 +708,11 @@ final class Dark_Animated_Hero_Renderer {
 									<a href="<?php echo esc_url( (string) $a['btn_url'] ); ?>" class="foundation-inkfire-main-btn">
 										<span><?php echo esc_html( (string) $a['btn_text'] ); ?></span>
 										<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-											<path d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
+											<?php if ( $primary_is_green ) : ?>
+												<path d="M5 12h14M13 6l6 6-6 6"></path>
+											<?php else : ?>
+												<path d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
+											<?php endif; ?>
 										</svg>
 									</a>
 								<?php endif; ?>

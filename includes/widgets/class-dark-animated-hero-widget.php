@@ -533,6 +533,19 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'primary_button_style',
+			array(
+				'label'   => esc_html__( 'Primary Button Style', 'foundation-elementor-plus' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => '',
+				'options' => array(
+					''      => esc_html__( 'White outline (default)', 'foundation-elementor-plus' ),
+					'green' => esc_html__( 'Green filled (service pages)', 'foundation-elementor-plus' ),
+				),
+			)
+		);
+
+		$this->add_control(
 			'secondary_text',
 			array(
 				'label'       => esc_html__( 'Secondary Button Text', 'foundation-elementor-plus' ),
@@ -1224,6 +1237,7 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 			'after_actions_html',
 			'btn_text',
 			'btn_url',
+			'primary_button_style',
 			'secondary_text',
 			'secondary_url',
 			'palette',

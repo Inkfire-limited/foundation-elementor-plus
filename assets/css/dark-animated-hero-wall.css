@@ -409,3 +409,39 @@ a.foundation-inkfire-wall__tile:focus-visible {
         font-size: clamp(2.2rem, 3.6vw, 3.3rem);
     }
 }
+
+/* ---------- Green primary button (service page prototype .btn--primary) ---------- */
+.foundation-inkfire-splash.foundation-inkfire-splash--btn-green .foundation-inkfire-main-btn {
+    gap: .65rem;
+    min-height: 56px;
+    padding: .9rem 1.6rem;
+    border: 1px solid transparent;
+    background: linear-gradient(135deg, #0E6055 0%, #0B7D63 55%, #07A079 100%);
+    color: #ffffff;
+    font-size: 1rem;
+    line-height: 1.2;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 10px 30px rgba(7, 160, 121, .32);
+}
+
+.foundation-inkfire-splash.foundation-inkfire-splash--btn-green .foundation-inkfire-main-btn:hover,
+.foundation-inkfire-splash.foundation-inkfire-splash--btn-green .foundation-inkfire-main-btn:focus-visible {
+    background: linear-gradient(135deg, #0E6055 0%, #0B7D63 55%, #07A079 100%);
+    border-color: transparent;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 14px 38px rgba(7, 160, 121, .45);
+}
+
+.foundation-inkfire-splash.foundation-inkfire-splash--btn-green .foundation-inkfire-main-btn svg,
+.foundation-inkfire-splash.foundation-inkfire-splash--btn-green .foundation-inkfire-main-btn:hover svg {
+    width: 18px;
+    height: 18px;
+    margin-left: 0;
+    opacity: 1;
+    flex: none;
+    stroke-width: 2.2;
+}
+
+.foundation-inkfire-splash.foundation-inkfire-splash--btn-green .foundation-inkfire-main-btn:hover svg {
+    transform: translateX(3px);
+}
