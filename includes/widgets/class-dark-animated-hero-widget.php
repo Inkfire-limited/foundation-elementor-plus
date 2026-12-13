@@ -120,6 +120,21 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'headline_length',
+			array(
+				'label'       => esc_html__( 'Headline Length', 'foundation-elementor-plus' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => '',
+				'options'     => array(
+					''      => esc_html__( 'Short (default size)', 'foundation-elementor-plus' ),
+					'long'  => esc_html__( 'Long (smaller text)', 'foundation-elementor-plus' ),
+					'xlong' => esc_html__( 'Extra long (smallest text)', 'foundation-elementor-plus' ),
+				),
+				'description' => esc_html__( 'Pick a smaller size for long service page headlines so they fit beside the work wall.', 'foundation-elementor-plus' ),
+			)
+		);
+
+		$this->add_control(
 			'kicker_html',
 			array(
 				'label'       => esc_html__( 'Kicker Line Override', 'foundation-elementor-plus' ),
@@ -1203,6 +1218,7 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 			'eyebrow',
 			'eyebrow_style',
 			'h1_html',
+			'headline_length',
 			'kicker_html',
 			'subhead',
 			'after_actions_html',

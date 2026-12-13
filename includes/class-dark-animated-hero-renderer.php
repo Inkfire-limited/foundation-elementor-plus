@@ -408,6 +408,7 @@ final class Dark_Animated_Hero_Renderer {
 			'wall_pause_text'  => '',
 			'wall_tiles'       => array(),
 			'after_actions_html' => '',
+			'headline_length'  => '',
 		);
 
 		$a = wp_parse_args( $atts, $defaults );
@@ -500,6 +501,10 @@ final class Dark_Animated_Hero_Renderer {
 
 		if ( $has_work_wall ) {
 			$class_names[] = 'foundation-inkfire-splash--work-wall';
+		}
+
+		if ( in_array( (string) $a['headline_length'], array( 'long', 'xlong' ), true ) ) {
+			$class_names[] = 'foundation-inkfire-splash--headline-' . (string) $a['headline_length'];
 		}
 
 		$section_id    = 'foundation-inkfire-hero-' . wp_unique_id();
