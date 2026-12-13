@@ -86,7 +86,9 @@
       }
       if (!timer) {
         timer = window.setInterval(() => {
-          const focusInside = root.contains(document.activeElement) && document.activeElement !== document.body;
+          // Focus on the Play/Pause button itself must not hold the shuffle.
+          const active = document.activeElement;
+          const focusInside = root.contains(active) && active !== document.body && active !== pauseBtn;
           if (!stopped && inView && !hover && !focusInside && !document.hidden) next(false);
         }, interval);
         life.cleanup(() => { if (timer) window.clearInterval(timer); timer = null; });
@@ -104,15 +106,23 @@
     });
     chips.forEach((chip) => life.listen(chip, 'click', () => { stopAuto(); goTo(+chip.getAttribute('data-deck-go')); }));
     life.listen(nextBtn, 'click', () => { stopAuto(); next(true); });
-    life.listen(pauseBtn, 'click', () => { if (stopped) startAuto(); else stopAuto(); });
-    life.listen(deck, 'mouseenter', () => { hover = true; });
-    life.listen(deck, 'mouseleave', () => { hover = false; });
+    life.listen(pauseBtn, 'click', () => {
+      if (stopped) {
+        startAuto();
+        if (!reduce) next(false); // show the next person straight away
+      } else {
+        stopAuto();
+      }
+    });
+    // Mouse only: a tap on a phone fires mouseenter but never mouseleave.
+    life.listen(deck, 'pointerenter', (event) => { if (event.pointerType === 'mouse') hover = true; });
+    life.listen(deck, 'pointerleave', () => { hover = false; });
 
-    if (!stopped && 'IntersectionObserver' in window) {
+    if ('IntersectionObserver' in window) {
       life.observe(IntersectionObserver, deck, (entries) => { inView = entries[0].isIntersecting; }, { threshold: 0.4 });
-      startAuto();
-    } else if (!stopped) {
-      stopAuto();
+    } else {
+      inView = true;
     }
+    if (!stopped) startAuto(); else stopAuto();
   });
 })();
