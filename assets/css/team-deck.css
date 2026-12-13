@@ -417,16 +417,19 @@
         height: 620px;
     }
 
+    /* Smaller width, offsets and tilt so the cards behind stay inside the
+       column and are not cut at the sides. */
     .foundation-team-deck__card {
-        width: 88%;
+        width: 80%;
     }
 
-    .foundation-team-deck__card[data-pos="1"] { --x: 14px; }
-    .foundation-team-deck__card[data-pos="2"] { --x: -16px; }
-    .foundation-team-deck__card[data-pos="3"] { --x: 22px; }
-    .foundation-team-deck__deck:hover .foundation-team-deck__card[data-pos="1"] { --x: 14px; --r: 5deg; }
-    .foundation-team-deck__deck:hover .foundation-team-deck__card[data-pos="2"] { --x: -16px; --r: -8deg; }
-    .foundation-team-deck__deck:hover .foundation-team-deck__card[data-pos="3"] { --x: 22px; --r: 10deg; }
+    .foundation-team-deck__card[data-pos="0"] { --r: -1deg; }
+    .foundation-team-deck__card[data-pos="1"] { --x: 6px; --y: 12px; --r: 3deg; }
+    .foundation-team-deck__card[data-pos="2"] { --x: -8px; --y: 22px; --r: -3deg; }
+    .foundation-team-deck__card[data-pos="3"] { --x: 10px; --y: 32px; --r: 4deg; }
+    .foundation-team-deck__deck:hover .foundation-team-deck__card[data-pos="1"] { --x: 6px; --r: 3deg; }
+    .foundation-team-deck__deck:hover .foundation-team-deck__card[data-pos="2"] { --x: -8px; --r: -3deg; }
+    .foundation-team-deck__deck:hover .foundation-team-deck__card[data-pos="3"] { --x: 10px; --r: 4deg; }
 
     .foundation-team-deck__bio {
         font-size: .96rem;
