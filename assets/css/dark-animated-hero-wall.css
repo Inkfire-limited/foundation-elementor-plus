@@ -764,12 +764,13 @@ a.foundation-inkfire-wall__tile:focus-visible {
     .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-wall {
         order: 0;
         position: absolute;
-        top: -10%;
-        right: -46vw;
+        top: -20%;
+        right: 4vw;
         left: auto;
-        width: 82vw;
-        height: 130%;
+        width: 28vw;
+        height: 140%;
         margin: 0;
+        overflow: visible;
         -webkit-mask-image: none;
         mask-image: none;
     }
@@ -787,5 +788,16 @@ a.foundation-inkfire-wall__tile:focus-visible {
     .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-action-row,
     .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-after-actions {
         max-width: 62vw !important;
+    }
+
+    /* One whole stack, no cut-off neighbours. */
+    .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-wall__plane {
+        grid-template-columns: minmax(0, 1fr);
+        transform: perspective(1800px) rotateX(18deg) rotateY(-14deg) rotateZ(6deg);
+    }
+
+    .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-wall__col--2,
+    .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-wall__col--3 {
+        display: none;
     }
 }
