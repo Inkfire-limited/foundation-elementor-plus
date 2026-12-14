@@ -534,7 +534,6 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 
 		$this->add_control(
 			'primary_button_style',
-			'match_page_frame',
 			array(
 				'label'   => esc_html__( 'Primary Button Style', 'foundation-elementor-plus' ),
 				'type'    => Controls_Manager::SELECT,
@@ -1250,6 +1249,7 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 			'btn_text',
 			'btn_url',
 			'primary_button_style',
+			'match_page_frame',
 			'secondary_text',
 			'secondary_url',
 			'palette',
