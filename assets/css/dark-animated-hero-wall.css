@@ -831,6 +831,26 @@ a.foundation-inkfire-wall__tile:focus-visible {
     }
 }
 
+/*
+ * Tablet: the first stack stays where it is, and a second stack runs to its
+ * right, partly cut off by the screen edge (Adri, 14 Dec).
+ */
+@media (min-width: 721px) and (max-width: 1024px) {
+    .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-wall {
+        width: calc(56vw + var(--foundation-inkfire-wall-gap, 22px));
+        right: calc(4vw - 28vw - var(--foundation-inkfire-wall-gap, 22px));
+    }
+
+    .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-wall__plane {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        transform-origin: 30% 40%;
+    }
+
+    .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-wall__col--2 {
+        display: flex;
+    }
+}
+
 @media (min-width: 721px) and (max-width: 1024px) {
     .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-hero {
         padding-bottom: calc(var(--foundation-inkfire-wall-tuck) + 3.5rem);
