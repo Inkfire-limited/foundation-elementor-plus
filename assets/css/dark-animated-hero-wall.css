@@ -601,3 +601,81 @@ a.foundation-inkfire-wall__tile:focus-visible {
     --foundation-inkfire-hero-padding-left: 0px;
     --foundation-inkfire-hero-padding-right: 0px;
 }
+
+/* =====================================================================
+   Service page hero: exact type and spacing from the handover prototype
+   (measured from prototype/web-development.html at 1440px and 1870px).
+   ===================================================================== */
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-hero__inner {
+    gap: 0;
+}
+
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-meta-row {
+    margin: 0 0 18px;
+}
+
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-eyebrow {
+    margin: 0;
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: .95rem;
+    font-weight: 600;
+    line-height: 1.65;
+    letter-spacing: .5px;
+}
+
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-headline {
+    margin: 0;
+    font-family: "Montserrat", Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -.05em;
+    text-shadow: none;
+}
+
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-subhead {
+    margin: 1.6rem 0 0;
+    font-family: "Atkinson Hyperlegible Next", Arial, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-action-row {
+    margin: 2.2rem 0 0;
+    gap: 1rem 1.8rem;
+}
+
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-button-row {
+    gap: 1rem 1.8rem;
+}
+
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-main-btn,
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-secondary-btn {
+    font-family: "Montserrat", Arial, sans-serif;
+    font-weight: 600;
+}
+
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-secondary-btn {
+    min-height: 0;
+    padding: 0;
+    line-height: 1.65;
+}
+
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-after-actions {
+    margin: 0;
+    font-family: "Atkinson Hyperlegible Next", Arial, sans-serif;
+    line-height: 1.65;
+}
+
+/* The action row uses a 1rem row gap, which is the prototype's 1rem above the price. */
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-after-actions .foundation-inkfire-price {
+    margin: 0;
+}
+
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-recognition li {
+    white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+    .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-recognition li {
+        white-space: normal;
+    }
+}
