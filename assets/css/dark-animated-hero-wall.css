@@ -882,15 +882,20 @@ a.foundation-inkfire-wall__tile:focus-visible {
 }
 
 /*
- * Browser bar (three dots) scales with the tile, so it keeps the desktop
+ * Browser bar (three dots) and corner radius scale with the tile, so it keeps the desktop
  * proportion (about 7% of the tile width) on tablets and phones.
  * Values = desktop px / 357px desktop tile width.
  */
-.foundation-inkfire-splash--work-wall .foundation-inkfire-wall__tile {
+.foundation-inkfire-splash--work-wall .foundation-inkfire-wall__item {
     container-type: inline-size;
 }
 
 @supports (width: 1cqi) {
+    /* Corner radius too: 22px on the 357px desktop tile. */
+    .foundation-inkfire-splash--work-wall .foundation-inkfire-wall__tile {
+        border-radius: max(8px, 6.16cqi);
+    }
+
     .foundation-inkfire-splash--work-wall .foundation-inkfire-wall__bar {
         gap: 1.68cqi;
         padding: 2.52cqi 3.36cqi;
