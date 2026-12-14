@@ -808,7 +808,7 @@ a.foundation-inkfire-wall__tile:focus-visible {
  *   (--foundation-inkfire-wall-tuck, 100px) on every screen size;
  * - a fixed accessibility toolbar sits on the right edge of the screen.
  * So the hero keeps that strip free, and the Pause button sits above it,
- * clear of the toolbar (bottom-left on tablet and phones).
+ * clear of the toolbar (bottom-left on phones).
  */
 .foundation-inkfire-splash--work-wall {
     --foundation-inkfire-wall-tuck: 100px;
@@ -818,13 +818,13 @@ a.foundation-inkfire-wall__tile:focus-visible {
     bottom: calc(var(--foundation-inkfire-wall-tuck) + 1.25rem);
 }
 
-@media (min-width: 1025px) {
+@media (min-width: 721px) {
     .foundation-inkfire-splash--work-wall .foundation-inkfire-wall__toggle {
         right: 104px;
     }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 720px) {
     .foundation-inkfire-splash--work-wall .foundation-inkfire-wall__toggle {
         right: auto;
         left: max(16px, 2.5vw);
@@ -833,7 +833,7 @@ a.foundation-inkfire-wall__tile:focus-visible {
 
 @media (min-width: 721px) and (max-width: 1024px) {
     .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-hero {
-        padding-bottom: calc(var(--foundation-inkfire-wall-tuck) + 5rem);
+        padding-bottom: calc(var(--foundation-inkfire-wall-tuck) + 3.5rem);
     }
 }
 
