@@ -679,3 +679,64 @@ a.foundation-inkfire-wall__tile:focus-visible {
         white-space: normal;
     }
 }
+
+/* Measured fixes, round 2 (1440px compare with the prototype). */
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-hero__inner,
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-hero__inner * {
+    letter-spacing: normal;
+}
+
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-eyebrow,
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-eyebrow * {
+    letter-spacing: .5px;
+}
+
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-headline,
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-headline * {
+    letter-spacing: -.05em;
+}
+
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-subhead {
+    margin-top: 1.8rem;
+    max-width: 520px !important;
+}
+
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-subhead,
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-after-actions,
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-after-actions * {
+    font-weight: 400;
+}
+
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-after-actions strong {
+    font-weight: 700;
+}
+
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-button-row {
+    align-items: center;
+}
+
+/* Headline width follows the prototype (22ch / 19ch), not the narrower copy column. */
+@media (min-width: 1025px) {
+    .foundation-inkfire-splash--work-wall.foundation-inkfire-splash--headline-long .foundation-inkfire-headline {
+        max-width: 19ch !important;
+    }
+
+    .foundation-inkfire-splash--work-wall.foundation-inkfire-splash--headline-xlong .foundation-inkfire-headline {
+        max-width: 22ch !important;
+    }
+
+    .foundation-inkfire-splash--work-wall .foundation-inkfire-action-row {
+        max-width: none !important;
+    }
+}
+
+/* Gradient words: inline like the prototype .grad (no extra line height, no drop shadow, weight 700). */
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-headline .foundation-inkfire-gradient-wrap,
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-headline .foundation-inkfire-gradient-text {
+    display: inline;
+    padding: 0;
+    font-weight: 700;
+    filter: none;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
