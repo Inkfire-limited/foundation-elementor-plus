@@ -534,6 +534,7 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 
 		$this->add_control(
 			'primary_button_style',
+			'match_page_frame',
 			array(
 				'label'   => esc_html__( 'Primary Button Style', 'foundation-elementor-plus' ),
 				'type'    => Controls_Manager::SELECT,
@@ -774,6 +775,17 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 				'selectors'  => array(
 					'{{WRAPPER}} .foundation-inkfire-splash' => '--foundation-inkfire-hero-padding-bottom: {{SIZE}}{{UNIT}};',
 				),
+			)
+		);
+
+		$this->add_control(
+			'match_page_frame',
+			array(
+				'label'        => esc_html__( 'Match Page Frame', 'foundation-elementor-plus' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => '',
+				'description'  => esc_html__( 'Lines the hero copy up with the sections below (max 1360px, 36px side margin; 24px tablet, 16px phone). Overrides Inner Content Width.', 'foundation-elementor-plus' ),
 			)
 		);
 

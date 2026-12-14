@@ -577,3 +577,27 @@ a.foundation-inkfire-wall__tile:focus-visible {
         gap: .5rem 1.4rem;
     }
 }
+
+/* ---------- Match Page Frame: same frame as the prototype sections ---------- */
+.foundation-inkfire-splash.foundation-inkfire-splash--page-frame .foundation-inkfire-hero__inner {
+    width: min(100% - 72px, 1360px) !important;
+    max-width: none !important;
+    margin-inline: auto;
+}
+
+@media (max-width: 1024px) {
+    .foundation-inkfire-splash.foundation-inkfire-splash--page-frame .foundation-inkfire-hero__inner {
+        width: min(100% - 48px, 1360px) !important;
+    }
+}
+
+@media (max-width: 720px) {
+    .foundation-inkfire-splash.foundation-inkfire-splash--page-frame .foundation-inkfire-hero__inner {
+        width: calc(100% - 32px) !important;
+    }
+}
+
+.foundation-inkfire-splash.foundation-inkfire-splash--page-frame {
+    --foundation-inkfire-hero-padding-left: 0px;
+    --foundation-inkfire-hero-padding-right: 0px;
+}

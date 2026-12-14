@@ -410,6 +410,7 @@ final class Dark_Animated_Hero_Renderer {
 			'after_actions_html' => '',
 			'headline_length'  => '',
 			'primary_button_style' => '',
+			'match_page_frame' => '',
 		);
 
 		$a = wp_parse_args( $atts, $defaults );
@@ -502,6 +503,10 @@ final class Dark_Animated_Hero_Renderer {
 
 		if ( $has_work_wall ) {
 			$class_names[] = 'foundation-inkfire-splash--work-wall';
+		}
+
+		if ( 'yes' === (string) $a['match_page_frame'] ) {
+			$class_names[] = 'foundation-inkfire-splash--page-frame';
 		}
 
 		$primary_is_green = 'green' === (string) $a['primary_button_style'];
