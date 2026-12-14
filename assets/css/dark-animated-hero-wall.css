@@ -803,16 +803,24 @@ a.foundation-inkfire-wall__tile:focus-visible {
 }
 
 /*
- * Pause button vs site chrome on inkfire.co.uk:
- * - a fixed accessibility toolbar sits on the right edge of the screen;
- * - on desktop the sub-page menu bar below the hero overlaps its bottom by 100px.
- * So keep the button clear of both: further from the right on desktop,
- * and bottom-left (under the copy) on tablet and phones.
+ * Site chrome on inkfire.co.uk:
+ * - the sub-page menu bar below the hero overlaps its bottom
+ *   (--foundation-inkfire-wall-tuck, 100px) on every screen size;
+ * - a fixed accessibility toolbar sits on the right edge of the screen.
+ * So the hero keeps that strip free, and the Pause button sits above it,
+ * clear of the toolbar (bottom-left on tablet and phones).
  */
+.foundation-inkfire-splash--work-wall {
+    --foundation-inkfire-wall-tuck: 100px;
+}
+
+.foundation-inkfire-splash--work-wall .foundation-inkfire-wall__toggle {
+    bottom: calc(var(--foundation-inkfire-wall-tuck) + 1.25rem);
+}
+
 @media (min-width: 1025px) {
     .foundation-inkfire-splash--work-wall .foundation-inkfire-wall__toggle {
         right: 104px;
-        bottom: calc(100px + 1.25rem);
     }
 }
 
@@ -820,7 +828,18 @@ a.foundation-inkfire-wall__tile:focus-visible {
     .foundation-inkfire-splash--work-wall .foundation-inkfire-wall__toggle {
         right: auto;
         left: max(16px, 2.5vw);
-        bottom: 1.5rem;
+    }
+}
+
+@media (min-width: 721px) and (max-width: 1024px) {
+    .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-hero {
+        padding-bottom: calc(var(--foundation-inkfire-wall-tuck) + 5rem);
+    }
+}
+
+@media (max-width: 720px) {
+    .foundation-inkfire-splash.foundation-inkfire-splash--work-wall {
+        padding-bottom: var(--foundation-inkfire-wall-tuck);
     }
 }
 
