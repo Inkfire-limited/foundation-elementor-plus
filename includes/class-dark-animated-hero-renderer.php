@@ -721,7 +721,11 @@ final class Dark_Animated_Hero_Renderer {
 									<a href="<?php echo esc_url( (string) $a['secondary_url'] ); ?>" class="foundation-inkfire-secondary-btn">
 										<span><?php echo esc_html( (string) $a['secondary_text'] ); ?></span>
 										<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-											<path d="M5 12h14M12 5l7 7-7 7"></path>
+											<?php if ( $primary_is_green && 0 === strpos( trim( (string) $a['secondary_url'] ), '#' ) ) : ?>
+												<path d="M12 5v14M6 13l6 6 6-6"></path>
+											<?php else : ?>
+												<path d="M5 12h14M12 5l7 7-7 7"></path>
+											<?php endif; ?>
 										</svg>
 									</a>
 								<?php endif; ?>

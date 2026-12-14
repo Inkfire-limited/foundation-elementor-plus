@@ -461,3 +461,32 @@ a.foundation-inkfire-wall__tile:focus-visible {
     text-decoration: underline;
     text-underline-offset: .2em;
 }
+
+/* Secondary text link in the service page style (prototype .text-link.hero-work). */
+.foundation-inkfire-splash.foundation-inkfire-splash--btn-green .foundation-inkfire-secondary-btn,
+.foundation-inkfire-splash.foundation-inkfire-splash--btn-green .foundation-inkfire-secondary-btn:hover,
+.foundation-inkfire-splash.foundation-inkfire-splash--btn-green .foundation-inkfire-secondary-btn:focus-visible {
+    gap: .5rem;
+    color: #ffffff;
+    font-size: 1rem;
+    text-decoration: none;
+    transform: none;
+}
+
+.foundation-inkfire-splash.foundation-inkfire-splash--btn-green .foundation-inkfire-secondary-btn span {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: .3em;
+}
+
+.foundation-inkfire-splash.foundation-inkfire-splash--btn-green .foundation-inkfire-secondary-btn:hover span,
+.foundation-inkfire-splash.foundation-inkfire-splash--btn-green .foundation-inkfire-secondary-btn:focus-visible span {
+    text-decoration-thickness: 3px;
+}
+
+.foundation-inkfire-splash.foundation-inkfire-splash--btn-green .foundation-inkfire-secondary-btn svg,
+.foundation-inkfire-splash.foundation-inkfire-splash--btn-green .foundation-inkfire-secondary-btn:hover svg {
+    width: 16px;
+    height: 16px;
+    transform: none;
+}
