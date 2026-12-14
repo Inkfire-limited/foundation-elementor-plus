@@ -801,3 +801,25 @@ a.foundation-inkfire-wall__tile:focus-visible {
         display: none;
     }
 }
+
+/*
+ * Pause button vs site chrome on inkfire.co.uk:
+ * - a fixed accessibility toolbar sits on the right edge of the screen;
+ * - on desktop the sub-page menu bar below the hero overlaps its bottom by 100px.
+ * So keep the button clear of both: further from the right on desktop,
+ * and bottom-left (under the copy) on tablet and phones.
+ */
+@media (min-width: 1025px) {
+    .foundation-inkfire-splash--work-wall .foundation-inkfire-wall__toggle {
+        right: 104px;
+        bottom: calc(100px + 1.25rem);
+    }
+}
+
+@media (max-width: 1024px) {
+    .foundation-inkfire-splash--work-wall .foundation-inkfire-wall__toggle {
+        right: auto;
+        left: max(16px, 2.5vw);
+        bottom: 1.5rem;
+    }
+}
