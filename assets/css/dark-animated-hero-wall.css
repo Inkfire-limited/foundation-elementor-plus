@@ -580,21 +580,10 @@ a.foundation-inkfire-wall__tile:focus-visible {
 
 /* ---------- Match Page Frame: same frame as the prototype sections ---------- */
 .foundation-inkfire-splash.foundation-inkfire-splash--page-frame .foundation-inkfire-hero__inner {
-    width: min(100% - 72px, 1360px) !important;
+    /* Site-wide frame (Sonny, 14 Dec): 95% width, no max-width cap. */
+    width: 95% !important;
     max-width: none !important;
     margin-inline: auto;
-}
-
-@media (max-width: 1024px) {
-    .foundation-inkfire-splash.foundation-inkfire-splash--page-frame .foundation-inkfire-hero__inner {
-        width: min(100% - 48px, 1360px) !important;
-    }
-}
-
-@media (max-width: 720px) {
-    .foundation-inkfire-splash.foundation-inkfire-splash--page-frame .foundation-inkfire-hero__inner {
-        width: calc(100% - 32px) !important;
-    }
 }
 
 .foundation-inkfire-splash.foundation-inkfire-splash--page-frame {

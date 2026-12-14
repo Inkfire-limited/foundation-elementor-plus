@@ -784,7 +784,7 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
-				'description'  => esc_html__( 'Lines the hero copy up with the sections below (max 1360px, 36px side margin; 24px tablet, 16px phone). Overrides Inner Content Width.', 'foundation-elementor-plus' ),
+				'description'  => esc_html__( 'Lines the hero copy up with the site frame (95% width, no max-width). Overrides Inner Content Width.', 'foundation-elementor-plus' ),
 			)
 		);
 
