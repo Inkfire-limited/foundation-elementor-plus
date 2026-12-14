@@ -661,6 +661,7 @@ a.foundation-inkfire-wall__tile:focus-visible {
 
 .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-after-actions {
     margin: 0;
+    width: 100%;
     font-family: "Atkinson Hyperlegible Next", Arial, sans-serif;
     line-height: 1.65;
 }
@@ -739,4 +740,17 @@ a.foundation-inkfire-wall__tile:focus-visible {
     filter: none;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
+}
+
+/* Prototype: headlines always balance their lines; on phones the primary button fills the column. */
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-headline {
+    text-wrap: balance;
+}
+
+@media (max-width: 720px) {
+    .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-main-btn {
+        width: 100%;
+        max-width: none;
+        justify-content: center;
+    }
 }
