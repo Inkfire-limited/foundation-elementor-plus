@@ -445,3 +445,19 @@ a.foundation-inkfire-wall__tile:focus-visible {
 .foundation-inkfire-splash.foundation-inkfire-splash--btn-green .foundation-inkfire-main-btn:hover svg {
     transform: translateX(3px);
 }
+
+/* ---------- Breadcrumb links in the eyebrow (service page prototype .hero-eyebrow) ---------- */
+.foundation-inkfire-splash--work-wall .foundation-inkfire-eyebrow a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    color: rgba(255, 245, 241, .72);
+    text-decoration: none;
+}
+
+.foundation-inkfire-splash--work-wall .foundation-inkfire-eyebrow a:hover,
+.foundation-inkfire-splash--work-wall .foundation-inkfire-eyebrow a:focus-visible {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}

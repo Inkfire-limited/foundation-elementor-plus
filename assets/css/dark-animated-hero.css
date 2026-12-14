@@ -1721,7 +1721,8 @@
     max-width: 900px;
 }
 
-.foundation-inkfire-splash--preset-web-development .foundation-inkfire-eyebrow {
+/* Not with the work wall: service pages use the plain glass eyebrow from the prototype. */
+.foundation-inkfire-splash--preset-web-development:not(.foundation-inkfire-splash--work-wall) .foundation-inkfire-eyebrow {
     background: rgba(206, 61, 39, 0.12);
     border-color: rgba(226, 114, 0, 0.22);
 }
