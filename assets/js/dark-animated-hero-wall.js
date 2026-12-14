@@ -19,6 +19,30 @@
       });
     }
 
+    // Desktop: line Pause motion up with the awards pill (same vertical centre).
+    var pill = section.querySelector('.foundation-inkfire-recognition');
+    if (pill && toggle) {
+      var desktop = window.matchMedia('(min-width: 1025px)');
+      var syncPill = function () {
+        if (!desktop.matches) {
+          section.classList.remove('has-award-pill');
+          return;
+        }
+        var s = section.getBoundingClientRect();
+        var r = pill.getBoundingClientRect();
+        section.style.setProperty('--foundation-inkfire-award-pill-center', (s.bottom - (r.top + r.bottom) / 2) + 'px');
+        section.classList.add('has-award-pill');
+      };
+      syncPill();
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(syncPill).observe(section);
+      }
+      window.addEventListener('resize', syncPill);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncPill);
+      }
+    }
+
     if ('IntersectionObserver' in window) {
       var observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {

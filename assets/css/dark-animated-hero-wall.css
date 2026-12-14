@@ -912,3 +912,53 @@ a.foundation-inkfire-wall__tile:focus-visible {
         line-height: 1;
     }
 }
+
+/* Sonny 14 Dec: h1 on 3 lines on tablet too, hero a tad taller. */
+@media (min-width: 721px) and (max-width: 1024px) {
+    .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-headline {
+        max-width: min(16.4em, 80vw) !important;
+    }
+    .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-hero {
+        padding-top: 7rem;
+    }
+    .foundation-inkfire-splash.foundation-inkfire-splash--work-wall::after {
+        background:
+            linear-gradient(90deg, rgba(var(--foundation-inkfire-wall-ink), .97) 0%, rgba(var(--foundation-inkfire-wall-ink), .92) 62%, rgba(var(--foundation-inkfire-wall-ink), .35) 74%, rgba(var(--foundation-inkfire-wall-ink), 0) 86%),
+            linear-gradient(0deg, rgba(var(--foundation-inkfire-wall-ink), .9) 0%, transparent 18%);
+    }
+}
+@media (min-width: 1025px) {
+    .foundation-inkfire-splash.foundation-inkfire-splash--work-wall {
+        min-height: max(108vh, 760px);
+    }
+}
+
+/* Sonny 14 Dec: on desktop the awards sit in a glass pill (same place), and Pause motion lines up with it on the right (JS sets --foundation-inkfire-award-pill-center). */
+@media (min-width: 1025px) {
+    .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-after-actions ul.foundation-inkfire-recognition {
+        width: fit-content;
+        padding: .7rem 1.3rem;
+        gap: .4rem 1.4rem;
+        border: 1px solid rgba(255, 255, 255, .18);
+        border-radius: 999px;
+        background: linear-gradient(120deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .05));
+        -webkit-backdrop-filter: blur(14px) saturate(140%);
+        backdrop-filter: blur(14px) saturate(140%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 6px 14px rgba(0, 0, 0, .45);
+        color: #E4E5EE;
+        font-size: .88rem;
+    }
+}
+@media (min-width: 1025px) and (max-width: 1440px) {
+    .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-after-actions ul.foundation-inkfire-recognition {
+        flex-wrap: nowrap;
+        gap: 1rem;
+        padding: .65rem 1.1rem;
+        font-size: .82rem;
+    }
+}
+@media (min-width: 1025px) {
+    .foundation-inkfire-splash--work-wall.has-award-pill .foundation-inkfire-wall__toggle {
+        bottom: calc(var(--foundation-inkfire-award-pill-center) - 22px);
+    }
+}
