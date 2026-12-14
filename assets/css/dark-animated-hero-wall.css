@@ -490,3 +490,50 @@ a.foundation-inkfire-wall__tile:focus-visible {
     height: 16px;
     transform: none;
 }
+
+/* ---------- Price line + recognition row in Note Below Buttons (prototype .hero-price / .hero-trust) ---------- */
+.foundation-inkfire-splash--work-wall .foundation-inkfire-after-actions .foundation-inkfire-price {
+    margin: 1rem 0 0;
+    color: #B9BCCB;
+    font-size: .98rem;
+}
+
+.foundation-inkfire-splash--work-wall .foundation-inkfire-after-actions ul.foundation-inkfire-recognition {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem 2rem;
+    margin: 3.2rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: #C9CBD8;
+    font-size: .92rem;
+}
+
+.foundation-inkfire-recognition li {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.foundation-inkfire-laurel {
+    display: inline-block;
+    flex: none;
+    width: 13px;
+    height: 19px;
+    background-color: #F4C65A;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2030%2044%22%3E%3Cpath%20d%3D%22M24%2042c-8-3-14-10-15-19-.5-6%201-12%205-17l1%20.8c-3.6%204.7-5%2010.3-4.5%2016%20.9%208.4%206.4%2015%2014%2018z%22/%3E%3Cellipse%20cx%3D%227%22%20cy%3D%2230%22%20rx%3D%224.5%22%20ry%3D%222.2%22%20transform%3D%22rotate%28-35%207%2030%29%22/%3E%3Cellipse%20cx%3D%225%22%20cy%3D%2222%22%20rx%3D%224.5%22%20ry%3D%222.2%22%20transform%3D%22rotate%28-70%205%2022%29%22/%3E%3Cellipse%20cx%3D%226%22%20cy%3D%2214%22%20rx%3D%224.2%22%20ry%3D%222%22%20transform%3D%22rotate%28-100%206%2014%29%22/%3E%3Cellipse%20cx%3D%2213%22%20cy%3D%2237%22%20rx%3D%224.5%22%20ry%3D%222.2%22%20transform%3D%22rotate%28-10%2013%2037%29%22/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2030%2044%22%3E%3Cpath%20d%3D%22M24%2042c-8-3-14-10-15-19-.5-6%201-12%205-17l1%20.8c-3.6%204.7-5%2010.3-4.5%2016%20.9%208.4%206.4%2015%2014%2018z%22/%3E%3Cellipse%20cx%3D%227%22%20cy%3D%2230%22%20rx%3D%224.5%22%20ry%3D%222.2%22%20transform%3D%22rotate%28-35%207%2030%29%22/%3E%3Cellipse%20cx%3D%225%22%20cy%3D%2222%22%20rx%3D%224.5%22%20ry%3D%222.2%22%20transform%3D%22rotate%28-70%205%2022%29%22/%3E%3Cellipse%20cx%3D%226%22%20cy%3D%2214%22%20rx%3D%224.2%22%20ry%3D%222%22%20transform%3D%22rotate%28-100%206%2014%29%22/%3E%3Cellipse%20cx%3D%2213%22%20cy%3D%2237%22%20rx%3D%224.5%22%20ry%3D%222.2%22%20transform%3D%22rotate%28-10%2013%2037%29%22/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.foundation-inkfire-star {
+    color: #F4C65A;
+    font-size: 1rem;
+}
+
+@media (max-width: 720px) {
+    .foundation-inkfire-splash--work-wall .foundation-inkfire-after-actions ul.foundation-inkfire-recognition {
+        flex-direction: column;
+        gap: .5rem;
+        margin-top: 2rem;
+    }
+}
