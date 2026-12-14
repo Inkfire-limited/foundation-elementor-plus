@@ -823,3 +823,20 @@ a.foundation-inkfire-wall__tile:focus-visible {
         bottom: 1.5rem;
     }
 }
+
+/* The site's global button:hover style turns buttons pink. Keep the prototype look. */
+.foundation-inkfire-splash--work-wall .foundation-inkfire-wall__toggle,
+.foundation-inkfire-splash--work-wall .foundation-inkfire-wall__toggle:hover,
+.foundation-inkfire-splash--work-wall .foundation-inkfire-wall__toggle:focus,
+.foundation-inkfire-splash--work-wall .foundation-inkfire-wall__toggle:active {
+    background: rgba(var(--foundation-inkfire-wall-ink), .6);
+    box-shadow: none;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.foundation-inkfire-splash--work-wall .foundation-inkfire-wall__toggle:hover,
+.foundation-inkfire-splash--work-wall .foundation-inkfire-wall__toggle:focus {
+    border-color: rgba(255, 255, 255, .4);
+    color: #ffffff;
+}
