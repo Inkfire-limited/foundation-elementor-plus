@@ -782,7 +782,7 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 			array(
 				'label'      => esc_html__( 'Inner Content Width', 'foundation-elementor-plus' ),
 				'type'       => Controls_Manager::SLIDER,
-				'size_units' => array( '%', 'px' ),
+				'size_units' => array( '%', 'px', 'custom' ),
 				'default'    => array(
 					'unit' => '%',
 					'size' => 95,
@@ -797,7 +797,7 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 						'max' => 1800,
 					),
 				),
-				'description' => esc_html__( 'Choose % for responsive layouts. Pixel widths are available for fixed-width layouts and legacy edits.', 'foundation-elementor-plus' ),
+				'description' => esc_html__( 'Choose % for responsive layouts. Pixel widths are available for fixed-width layouts and legacy edits. Custom accepts CSS such as min(100% - 72px, 1360px) to line up with the sections below.', 'foundation-elementor-plus' ),
 				'selectors'  => array(
 					'{{WRAPPER}} .foundation-inkfire-hero__inner' => 'width: {{SIZE}}{{UNIT}}; max-width: none !important;',
 				),
