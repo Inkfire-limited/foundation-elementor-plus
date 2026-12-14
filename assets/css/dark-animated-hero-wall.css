@@ -880,3 +880,30 @@ a.foundation-inkfire-wall__tile:focus-visible {
     border-color: rgba(255, 255, 255, .4);
     color: #ffffff;
 }
+
+/*
+ * Browser bar (three dots) scales with the tile, so it keeps the desktop
+ * proportion (about 7% of the tile width) on tablets and phones.
+ * Values = desktop px / 357px desktop tile width.
+ */
+.foundation-inkfire-splash--work-wall .foundation-inkfire-wall__tile {
+    container-type: inline-size;
+}
+
+@supports (width: 1cqi) {
+    .foundation-inkfire-splash--work-wall .foundation-inkfire-wall__bar {
+        gap: 1.68cqi;
+        padding: 2.52cqi 3.36cqi;
+    }
+
+    .foundation-inkfire-splash--work-wall .foundation-inkfire-wall__bar i {
+        width: max(4px, 2.24cqi);
+        height: max(4px, 2.24cqi);
+    }
+
+    .foundation-inkfire-splash--work-wall .foundation-inkfire-wall__bar b {
+        margin-left: 2.24cqi;
+        font-size: max(7px, 3.2cqi);
+        line-height: 1;
+    }
+}
