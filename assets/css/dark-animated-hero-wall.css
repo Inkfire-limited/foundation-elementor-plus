@@ -837,8 +837,9 @@ a.foundation-inkfire-wall__tile:focus-visible {
  */
 @media (min-width: 721px) and (max-width: 1024px) {
     .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-wall {
-        width: calc(56vw + var(--foundation-inkfire-wall-gap, 22px));
-        right: calc(4vw - 28vw - var(--foundation-inkfire-wall-gap, 22px));
+        left: 66vw;
+        right: auto;
+        width: calc(46vw + var(--foundation-inkfire-wall-gap, 22px));
     }
 
     .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-wall__plane {
