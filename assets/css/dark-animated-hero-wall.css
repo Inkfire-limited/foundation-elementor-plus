@@ -744,3 +744,45 @@ a.foundation-inkfire-wall__tile:focus-visible {
         justify-content: center;
     }
 }
+
+/* Tablet (721-1024px): the copy keeps the left side and one stack of screenshots
+   runs down the right edge, instead of the wall sitting below the copy (Sonny, 14 Dec). */
+@media (min-width: 721px) and (max-width: 1024px) {
+    .foundation-inkfire-splash.foundation-inkfire-splash--work-wall {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .foundation-inkfire-splash.foundation-inkfire-splash--work-wall::after {
+        background:
+            linear-gradient(90deg, rgba(var(--foundation-inkfire-wall-ink), .97) 0%, rgba(var(--foundation-inkfire-wall-ink), .9) 55%, rgba(var(--foundation-inkfire-wall-ink), .3) 68%, rgba(var(--foundation-inkfire-wall-ink), 0) 80%),
+            linear-gradient(0deg, rgba(var(--foundation-inkfire-wall-ink), .9) 0%, transparent 18%);
+    }
+
+    .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-wall {
+        order: 0;
+        position: absolute;
+        top: -10%;
+        right: -50vw;
+        left: auto;
+        width: 82vw;
+        height: 130%;
+        margin: 0;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-hero {
+        padding-bottom: 5rem;
+    }
+
+    .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-subhead {
+        max-width: min(520px, 62vw) !important;
+    }
+
+    .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-headline,
+    .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-action-row,
+    .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-after-actions {
+        max-width: 62vw !important;
+    }
+}
