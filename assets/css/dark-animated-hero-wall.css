@@ -751,6 +751,8 @@ a.foundation-inkfire-wall__tile:focus-visible {
     .foundation-inkfire-splash.foundation-inkfire-splash--work-wall {
         flex-direction: row;
         align-items: center;
+        /* Tall portrait tablets: size to the copy, not the screen height. */
+        min-height: 0;
     }
 
     .foundation-inkfire-splash.foundation-inkfire-splash--work-wall::after {
@@ -763,7 +765,7 @@ a.foundation-inkfire-wall__tile:focus-visible {
         order: 0;
         position: absolute;
         top: -10%;
-        right: -50vw;
+        right: -46vw;
         left: auto;
         width: 82vw;
         height: 130%;
@@ -773,7 +775,8 @@ a.foundation-inkfire-wall__tile:focus-visible {
     }
 
     .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-hero {
-        padding-bottom: 5rem;
+        padding-top: 6rem;
+        padding-bottom: 6rem;
     }
 
     .foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-subhead {
