@@ -705,14 +705,15 @@ a.foundation-inkfire-wall__tile:focus-visible {
     align-items: center;
 }
 
-/* Headline width follows the prototype (22ch / 19ch), not the narrower copy column. */
+/* Headline a little wider than the prototype (25ch / 22ch) to suit the 95% site frame:
+   long headlines sit on 3 lines instead of 4 on desktop (Sonny, 14 Dec). */
 @media (min-width: 1025px) {
     .foundation-inkfire-splash--work-wall.foundation-inkfire-splash--headline-long .foundation-inkfire-headline {
-        max-width: 19ch !important;
+        max-width: 22ch !important;
     }
 
     .foundation-inkfire-splash--work-wall.foundation-inkfire-splash--headline-xlong .foundation-inkfire-headline {
-        max-width: 22ch !important;
+        max-width: 25ch !important;
     }
 
     .foundation-inkfire-splash--work-wall .foundation-inkfire-action-row {
