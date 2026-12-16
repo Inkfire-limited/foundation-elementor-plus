@@ -39,21 +39,16 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 	}
 
 	/**
-	 * Only the scripts the chosen background needs. A Work wall hero has no
-	 * WebGL canvas, so it must not load the splash script or fluid-core.
-	 * The editor and preview get both, so switching the mode live keeps working.
+	 * The renderer enqueues the script for the background it actually outputs.
+	 * Load both in the editor preview so the widget can switch modes live.
 	 */
 	public function get_script_depends(): array {
-		$splash = 'foundation-elementor-plus-dark-animated-hero';
-		$wall   = 'foundation-elementor-plus-dark-animated-hero-wall';
-
 		$plugin = \Elementor\Plugin::$instance;
 		if ( ( $plugin->editor && $plugin->editor->is_edit_mode() ) || ( $plugin->preview && $plugin->preview->is_preview_mode() ) ) {
-			return array( $splash, $wall );
+			return array( 'foundation-elementor-plus-dark-animated-hero', 'foundation-elementor-plus-dark-animated-hero-wall' );
 		}
 
-		$mode = (string) $this->get_settings( 'background_mode' );
-		return 'work_wall' === $mode ? array( $wall ) : array( $splash );
+		return array();
 	}
 
 	protected function register_controls() {

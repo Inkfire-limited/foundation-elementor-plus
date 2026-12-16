@@ -432,7 +432,11 @@ final class Dark_Animated_Hero_Renderer {
 		$kicker_html      = self::normalize_icon_markup( self::replace_tokens( $a['kicker_html'], $token_context ) );
 		$subhead_html     = self::normalize_icon_markup( self::replace_tokens( $a['subhead'], $token_context ) );
 		$eyebrow_html     = self::normalize_icon_markup( self::replace_tokens( $a['eyebrow'], $token_context ) );
-		$after_actions_html = '' !== trim( (string) $a['after_actions_html'] ) ? do_shortcode( self::replace_tokens( (string) $a['after_actions_html'], $token_context ) ) : '';
+		$after_actions_html = trim( (string) $a['after_actions_html'] );
+		if ( '' !== $after_actions_html ) {
+			$after_actions_html = do_shortcode( self::replace_tokens( $after_actions_html, $token_context ) );
+			$after_actions_html = trim( self::kses_hero_html( $after_actions_html ) );
+		}
 		$raw_glass_breadcrumb_html = self::render_glass_breadcrumb( $preset_key );
 		$breadcrumb_position = self::resolve_breadcrumb_position( $preset_key, isset( $a['breadcrumb_position'] ) ? (string) $a['breadcrumb_position'] : '', $default_preset );
 		$glass_breadcrumb_html = 'hidden' === $breadcrumb_position ? '' : $raw_glass_breadcrumb_html;
@@ -496,10 +500,8 @@ final class Dark_Animated_Hero_Renderer {
 			$class_names[] = sanitize_html_class( (string) $a['class'] );
 		}
 
-		$work_wall_markup = 'work_wall' === (string) $a['background_mode']
-			? self::render_work_wall( is_array( $a['wall_tiles'] ) ? $a['wall_tiles'] : array(), (string) $a['wall_label'], (string) $a['wall_pause_text'] )
-			: '';
-		$has_work_wall    = '' !== $work_wall_markup;
+		$wall_tiles    = 'work_wall' === (string) $a['background_mode'] && is_array( $a['wall_tiles'] ) ? self::prepare_work_wall_tiles( $a['wall_tiles'] ) : array();
+		$has_work_wall = ! empty( $wall_tiles );
 
 		if ( $has_work_wall ) {
 			$class_names[] = 'foundation-inkfire-splash--work-wall';
@@ -653,9 +655,9 @@ final class Dark_Animated_Hero_Renderer {
 									<?php endif; ?>
 								</div>
 
-								<?php if ( '' !== trim( wp_strip_all_tags( $after_actions_html ) ) ) : ?>
+								<?php if ( '' !== $after_actions_html ) : ?>
 									<div class="foundation-inkfire-after-actions">
-										<?php echo self::kses_hero_html( $after_actions_html ); ?>
+										<?php echo $after_actions_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- filtered above. ?>
 									</div>
 								<?php endif; ?>
 							</div>
@@ -750,12 +752,16 @@ final class Dark_Animated_Hero_Renderer {
 								<?php echo wp_kses_post( $project_team_markup ); ?>
 							<?php endif; ?>
 
-							<?php if ( '' !== trim( wp_strip_all_tags( $after_actions_html ) ) ) : ?>
+							<?php if ( '' !== $after_actions_html ) : ?>
 								<div class="foundation-inkfire-after-actions">
-									<?php echo self::kses_hero_html( $after_actions_html ); ?>
+									<?php echo $after_actions_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- filtered above. ?>
 								</div>
 							<?php endif; ?>
 						</div>
+					<?php endif; ?>
+
+					<?php if ( $has_work_wall ) : ?>
+						<?php echo self::render_work_wall_links( $wall_tiles, (string) $a['wall_label'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 					<?php endif; ?>
 
 					<?php if ( $has_glass_breadcrumb && 'bottom' === $breadcrumb_position ) : ?>
@@ -771,7 +777,7 @@ final class Dark_Animated_Hero_Renderer {
 			</div>
 
 			<?php if ( $has_work_wall ) : ?>
-				<?php echo $work_wall_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in render_work_wall(). ?>
+				<?php echo self::render_work_wall( $wall_tiles, (string) $a['wall_pause_text'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 			<?php endif; ?>
 		</section>
 		<?php
@@ -780,31 +786,48 @@ final class Dark_Animated_Hero_Renderer {
 	}
 
 	/**
+	 * Resolve each image and link once before the wall repeats its tiles.
+	 *
+	 * @param array $tiles Raw tile data.
+	 * @return array
+	 */
+	private static function prepare_work_wall_tiles( array $tiles ) {
+		$prepared = array();
+
+		foreach ( $tiles as $tile ) {
+			if ( ! is_array( $tile ) ) {
+				continue;
+			}
+
+			$image_id = (int) ( $tile['image_id'] ?? 0 );
+			$image    = $image_id ? wp_get_attachment_image_src( $image_id, 'medium_large' ) : false;
+			$src      = esc_url_raw( $image ? $image[0] : (string) ( $tile['image'] ?? '' ) );
+
+			if ( '' === $src ) {
+				continue;
+			}
+
+			$tile['image']  = $src;
+			$tile['width']  = $image ? (int) $image[1] : 0;
+			$tile['height'] = $image ? (int) $image[2] : 0;
+			$tile['url']    = esc_url_raw( (string) ( $tile['url'] ?? '' ) );
+			$prepared[]     = $tile;
+		}
+
+		return $prepared;
+	}
+
+	/**
 	 * Work wall background: three columns of tiles drifting in a tilted plane.
 	 *
-	 * Each column is printed twice for a seamless loop. Only the first copy is
-	 * exposed to assistive technology and the keyboard; the copy is aria-hidden,
-	 * not focusable and lazy-loaded.
+	 * Each column is printed twice for a seamless loop. The duplicate images
+	 * are lazy-loaded. A separate disclosure contains the accessible links.
 	 *
-	 * @param array  $tiles      Normalised tiles (see the widget's map_wall_tiles()).
-	 * @param string $label      Accessible name for the wall.
+	 * @param array  $tiles      Prepared tiles with at least one valid image.
 	 * @param string $pause_text Visible text of the pause button.
 	 * @return string
 	 */
-	private static function render_work_wall( array $tiles, $label = '', $pause_text = '' ) {
-		$tiles = array_values(
-			array_filter(
-				$tiles,
-				static function ( $tile ) {
-					return is_array( $tile ) && ( ! empty( $tile['image_id'] ) || ! empty( $tile['image'] ) );
-				}
-			)
-		);
-
-		if ( empty( $tiles ) ) {
-			return '';
-		}
-
+	private static function render_work_wall( array $tiles, $pause_text ) {
 		$columns = array( 1 => array(), 2 => array(), 3 => array() );
 		$next    = 1;
 
@@ -841,7 +864,6 @@ final class Dark_Animated_Hero_Renderer {
 			}
 		}
 
-		$label      = '' !== trim( $label ) ? $label : __( 'Websites we have built', 'foundation-elementor-plus' );
 		$pause_text = '' !== trim( $pause_text ) ? $pause_text : __( 'Pause motion', 'foundation-elementor-plus' );
 
 		ob_start();
@@ -850,7 +872,6 @@ final class Dark_Animated_Hero_Renderer {
 			<span class="foundation-inkfire-wall__toggle-icon" aria-hidden="true"></span>
 			<span class="foundation-inkfire-wall__toggle-text"><?php echo esc_html( $pause_text ); ?></span>
 		</button>
-		<?php echo self::render_work_wall_links( $tiles, $label ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 		<div class="foundation-inkfire-wall" aria-hidden="true" data-foundation-inkfire-wall>
 			<div class="foundation-inkfire-wall__plane">
 				<?php foreach ( $columns as $index => $column_tiles ) : ?>
@@ -883,30 +904,30 @@ final class Dark_Animated_Hero_Renderer {
 	 */
 	private static function work_wall_tile_name( array $tile ) {
 		foreach ( array( 'label', 'url_text' ) as $key ) {
-			if ( isset( $tile[ $key ] ) && '' !== trim( wp_strip_all_tags( (string) $tile[ $key ] ) ) ) {
-				return trim( wp_strip_all_tags( (string) $tile[ $key ] ) );
+			$name = trim( wp_strip_all_tags( (string) ( $tile[ $key ] ?? '' ) ) );
+			if ( '' !== $name ) {
+				return $name;
 			}
 		}
 
-		$url  = isset( $tile['url'] ) ? (string) $tile['url'] : '';
+		$url  = $tile['url'];
 		$host = (string) wp_parse_url( $url, PHP_URL_HOST );
 		if ( '' !== $host ) {
 			return preg_replace( '/^www\./i', '', $host );
 		}
 
 		$path = trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' );
-		if ( '' !== $path ) {
-			$parts = explode( '/', $path );
-			return ucfirst( str_replace( array( '-', '_' ), ' ', (string) end( $parts ) ) );
+		$destination = '' !== $path ? basename( $path ) : (string) wp_parse_url( $url, PHP_URL_FRAGMENT );
+		$name = trim( str_replace( array( '-', '_' ), ' ', rawurldecode( $destination ) ) );
+		if ( '' !== $name ) {
+			return ucfirst( $name );
 		}
 
 		return __( 'Project website', 'foundation-elementor-plus' );
 	}
 
 	/**
-	 * Stationary, keyboard and screen reader version of the wall's links.
-	 * Visually hidden until a link inside gets focus, then shown as a fixed
-	 * panel, so every focused link is visible and does not move.
+	 * Stationary, discoverable links to the destinations in the animated wall.
 	 *
 	 * @param array  $tiles Tiles (originals only, before columns are filled).
 	 * @param string $label Accessible name of the list.
@@ -917,7 +938,7 @@ final class Dark_Animated_Hero_Renderer {
 		$seen  = array();
 
 		foreach ( $tiles as $tile ) {
-			$url = isset( $tile['url'] ) ? trim( (string) $tile['url'] ) : '';
+			$url = $tile['url'];
 			if ( '' === $url || isset( $seen[ $url ] ) ) {
 				continue;
 			}
@@ -937,7 +958,9 @@ final class Dark_Animated_Hero_Renderer {
 			return '';
 		}
 
-		return '<nav class="foundation-inkfire-wall-links" aria-label="' . esc_attr( $label ) . '"><p class="foundation-inkfire-wall-links__title" aria-hidden="true">' . esc_html( $label ) . '</p><ul>' . implode( '', $items ) . '</ul></nav>';
+		$label = '' !== trim( $label ) ? $label : __( 'Websites we have built', 'foundation-elementor-plus' );
+
+		return '<details class="foundation-inkfire-wall-links"><summary>' . esc_html__( 'View work links', 'foundation-elementor-plus' ) . '</summary><nav aria-label="' . esc_attr( $label ) . '"><ul>' . implode( '', $items ) . '</ul></nav></details>';
 	}
 
 	/**
@@ -950,27 +973,8 @@ final class Dark_Animated_Hero_Renderer {
 	private static function render_work_wall_tile( array $tile, $is_clone ) {
 		$type     = isset( $tile['type'] ) && in_array( $tile['type'], array( 'site', 'brand', 'photo', 'logo' ), true ) ? $tile['type'] : 'site';
 		$label    = isset( $tile['label'] ) ? (string) $tile['label'] : '';
-		$url      = isset( $tile['url'] ) ? (string) $tile['url'] : '';
+		$url      = $tile['url'];
 		$url_text = isset( $tile['url_text'] ) ? (string) $tile['url_text'] : '';
-		$image_id = isset( $tile['image_id'] ) ? (int) $tile['image_id'] : 0;
-		$src      = isset( $tile['image'] ) ? (string) $tile['image'] : '';
-		$width    = 0;
-		$height   = 0;
-
-		if ( $image_id ) {
-			// Tiles render at most ~450px wide, so 768px covers 2x screens without loading full-size files.
-			$image = wp_get_attachment_image_src( $image_id, 'medium_large' );
-
-			if ( $image ) {
-				$src    = (string) $image[0];
-				$width  = (int) $image[1];
-				$height = (int) $image[2];
-			}
-		}
-
-		if ( '' === $src ) {
-			return '';
-		}
 
 		$tag   = '' !== $url ? 'a' : 'div';
 		$attrs = 'class="foundation-inkfire-wall__tile foundation-inkfire-wall__tile--' . esc_attr( $type ) . '"';
@@ -982,17 +986,15 @@ final class Dark_Animated_Hero_Renderer {
 				$attrs .= ' target="_blank" rel="noopener"';
 			}
 
-			// The moving wall is decorative (aria-hidden): its links are for pointer users only.
-			// Keyboard and screen reader users get the same links in a stationary list
-			// (render_work_wall_links), so no focus ever lands on a clipped, moving tile.
+			// The keyboard and screen reader links are in render_work_wall_links().
 			$attrs .= ' tabindex="-1" aria-label="' . esc_attr( self::work_wall_tile_name( $tile ) ) . '"';
 		}
 
-		$img_attrs = 'src="' . esc_url( $src ) . '" alt="" decoding="async" draggable="false"';
+		$img_attrs = 'src="' . esc_url( $tile['image'] ) . '" alt="" decoding="async" draggable="false"';
 		$img_attrs .= $is_clone ? ' loading="lazy"' : ' loading="eager"';
 
-		if ( $width && $height ) {
-			$img_attrs .= ' width="' . $width . '" height="' . $height . '"';
+		if ( $tile['width'] && $tile['height'] ) {
+			$img_attrs .= ' width="' . $tile['width'] . '" height="' . $tile['height'] . '"';
 		}
 
 		$html  = '<li class="foundation-inkfire-wall__item">';

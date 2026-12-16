@@ -11,6 +11,16 @@
     if (!section || section.dataset.foundationInkfireWallReady === '1') return;
     section.dataset.foundationInkfireWallReady = '1';
 
+    var wall = section.querySelector('[data-foundation-inkfire-wall]');
+    if (wall) {
+      wall.addEventListener('mousedown', function (event) {
+        // Keep focus out of the decorative wall while preserving normal link clicks.
+        if (event.button === 0 && event.target.closest('a.foundation-inkfire-wall__tile')) {
+          event.preventDefault();
+        }
+      });
+    }
+
     var toggle = section.querySelector('[data-foundation-inkfire-wall-toggle]');
     if (toggle) {
       toggle.addEventListener('click', function () {
