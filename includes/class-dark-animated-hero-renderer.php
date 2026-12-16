@@ -652,6 +652,12 @@ final class Dark_Animated_Hero_Renderer {
 										<?php echo wp_kses_post( $project_team_markup ); ?>
 									<?php endif; ?>
 								</div>
+
+								<?php if ( '' !== trim( wp_strip_all_tags( $after_actions_html ) ) ) : ?>
+									<div class="foundation-inkfire-after-actions">
+										<?php echo self::kses_hero_html( $after_actions_html ); ?>
+									</div>
+								<?php endif; ?>
 							</div>
 
 							<?php if ( '' !== $portfolio_details_markup ) : ?>
@@ -844,7 +850,8 @@ final class Dark_Animated_Hero_Renderer {
 			<span class="foundation-inkfire-wall__toggle-icon" aria-hidden="true"></span>
 			<span class="foundation-inkfire-wall__toggle-text"><?php echo esc_html( $pause_text ); ?></span>
 		</button>
-		<div class="foundation-inkfire-wall" role="group" aria-label="<?php echo esc_attr( $label ); ?>" data-foundation-inkfire-wall>
+		<?php echo self::render_work_wall_links( $tiles, $label ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
+		<div class="foundation-inkfire-wall" aria-hidden="true" data-foundation-inkfire-wall>
 			<div class="foundation-inkfire-wall__plane">
 				<?php foreach ( $columns as $index => $column_tiles ) : ?>
 					<div class="foundation-inkfire-wall__col foundation-inkfire-wall__col--<?php echo (int) $index; ?>">
@@ -865,6 +872,72 @@ final class Dark_Animated_Hero_Renderer {
 		<?php
 
 		return ob_get_clean();
+	}
+
+	/**
+	 * A meaningful name for a tile link: its Label, else the address shown in
+	 * the browser bar, else the link's host or last path part. Never empty.
+	 *
+	 * @param array $tile Tile data.
+	 * @return string
+	 */
+	private static function work_wall_tile_name( array $tile ) {
+		foreach ( array( 'label', 'url_text' ) as $key ) {
+			if ( isset( $tile[ $key ] ) && '' !== trim( wp_strip_all_tags( (string) $tile[ $key ] ) ) ) {
+				return trim( wp_strip_all_tags( (string) $tile[ $key ] ) );
+			}
+		}
+
+		$url  = isset( $tile['url'] ) ? (string) $tile['url'] : '';
+		$host = (string) wp_parse_url( $url, PHP_URL_HOST );
+		if ( '' !== $host ) {
+			return preg_replace( '/^www\./i', '', $host );
+		}
+
+		$path = trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' );
+		if ( '' !== $path ) {
+			$parts = explode( '/', $path );
+			return ucfirst( str_replace( array( '-', '_' ), ' ', (string) end( $parts ) ) );
+		}
+
+		return __( 'Project website', 'foundation-elementor-plus' );
+	}
+
+	/**
+	 * Stationary, keyboard and screen reader version of the wall's links.
+	 * Visually hidden until a link inside gets focus, then shown as a fixed
+	 * panel, so every focused link is visible and does not move.
+	 *
+	 * @param array  $tiles Tiles (originals only, before columns are filled).
+	 * @param string $label Accessible name of the list.
+	 * @return string
+	 */
+	private static function render_work_wall_links( array $tiles, $label ) {
+		$items = array();
+		$seen  = array();
+
+		foreach ( $tiles as $tile ) {
+			$url = isset( $tile['url'] ) ? trim( (string) $tile['url'] ) : '';
+			if ( '' === $url || isset( $seen[ $url ] ) ) {
+				continue;
+			}
+			$seen[ $url ] = true;
+
+			$attrs = 'href="' . esc_url( $url ) . '"';
+			$extra = '';
+			if ( ! empty( $tile['external'] ) ) {
+				$attrs .= ' target="_blank" rel="noopener"';
+				$extra  = '<span class="foundation-inkfire-wall-links__sr"> ' . esc_html__( '(opens in a new tab)', 'foundation-elementor-plus' ) . '</span>';
+			}
+
+			$items[] = '<li><a ' . $attrs . '>' . esc_html( self::work_wall_tile_name( $tile ) ) . $extra . '</a></li>';
+		}
+
+		if ( empty( $items ) ) {
+			return '';
+		}
+
+		return '<nav class="foundation-inkfire-wall-links" aria-label="' . esc_attr( $label ) . '"><p class="foundation-inkfire-wall-links__title" aria-hidden="true">' . esc_html( $label ) . '</p><ul>' . implode( '', $items ) . '</ul></nav>';
 	}
 
 	/**
@@ -909,9 +982,10 @@ final class Dark_Animated_Hero_Renderer {
 				$attrs .= ' target="_blank" rel="noopener"';
 			}
 
-			if ( $is_clone ) {
-				$attrs .= ' tabindex="-1"';
-			}
+			// The moving wall is decorative (aria-hidden): its links are for pointer users only.
+			// Keyboard and screen reader users get the same links in a stationary list
+			// (render_work_wall_links), so no focus ever lands on a clipped, moving tile.
+			$attrs .= ' tabindex="-1" aria-label="' . esc_attr( self::work_wall_tile_name( $tile ) ) . '"';
 		}
 
 		$img_attrs = 'src="' . esc_url( $src ) . '" alt="" decoding="async" draggable="false"';
