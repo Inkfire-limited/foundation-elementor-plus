@@ -4,6 +4,7 @@ namespace FoundationElementorPlus\Widgets;
 
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
+use Elementor\Repeater;
 use Elementor\Widget_Base;
 use FoundationElementorPlus\Dark_Animated_Hero_Renderer;
 use FoundationElementorPlus\Team_Inline_Images;
@@ -34,11 +35,20 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 	}
 
 	public function get_style_depends(): array {
-		return array( 'foundation-elementor-plus-dark-animated-hero' );
+		return array( 'foundation-elementor-plus-dark-animated-hero', 'foundation-elementor-plus-dark-animated-hero-wall' );
 	}
 
+	/**
+	 * The renderer enqueues the script for the background it actually outputs.
+	 * Load both in the editor preview so the widget can switch modes live.
+	 */
 	public function get_script_depends(): array {
-		return array( 'foundation-elementor-plus-dark-animated-hero' );
+		$plugin = \Elementor\Plugin::$instance;
+		if ( ( $plugin->editor && $plugin->editor->is_edit_mode() ) || ( $plugin->preview && $plugin->preview->is_preview_mode() ) ) {
+			return array( 'foundation-elementor-plus-dark-animated-hero', 'foundation-elementor-plus-dark-animated-hero-wall' );
+		}
+
+		return array();
 	}
 
 	protected function register_controls() {
@@ -119,6 +129,21 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'headline_length',
+			array(
+				'label'       => esc_html__( 'Headline Length', 'foundation-elementor-plus' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => '',
+				'options'     => array(
+					''      => esc_html__( 'Short (default size)', 'foundation-elementor-plus' ),
+					'long'  => esc_html__( 'Long (smaller text)', 'foundation-elementor-plus' ),
+					'xlong' => esc_html__( 'Extra long (smallest text)', 'foundation-elementor-plus' ),
+				),
+				'description' => esc_html__( 'Pick a smaller size for long service page headlines so they fit beside the work wall.', 'foundation-elementor-plus' ),
+			)
+		);
+
+		$this->add_control(
 			'kicker_html',
 			array(
 				'label'       => esc_html__( 'Kicker Line Override', 'foundation-elementor-plus' ),
@@ -139,6 +164,18 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 				'label_block' => true,
 				'dynamic'     => array( 'active' => true ),
 				'description' => esc_html__( 'HTML allowed. Leave blank to use the preset subhead.', 'foundation-elementor-plus' ),
+			)
+		);
+
+		$this->add_control(
+			'after_actions_html',
+			array(
+				'label'       => esc_html__( 'Note Below Buttons', 'foundation-elementor-plus' ),
+				'type'        => Controls_Manager::TEXTAREA,
+				'rows'        => 4,
+				'label_block' => true,
+				'dynamic'     => array( 'active' => true ),
+				'description' => esc_html__( 'Optional. Shown under the buttons, e.g. a price line or awards. HTML and shortcodes allowed.', 'foundation-elementor-plus' ),
 			)
 		);
 
@@ -505,6 +542,19 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'primary_button_style',
+			array(
+				'label'   => esc_html__( 'Primary Button Style', 'foundation-elementor-plus' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => '',
+				'options' => array(
+					''      => esc_html__( 'White outline (default)', 'foundation-elementor-plus' ),
+					'green' => esc_html__( 'Green filled (service pages)', 'foundation-elementor-plus' ),
+				),
+			)
+		);
+
+		$this->add_control(
 			'secondary_text',
 			array(
 				'label'       => esc_html__( 'Secondary Button Text', 'foundation-elementor-plus' ),
@@ -541,6 +591,8 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 		);
 
 		$this->end_controls_section();
+
+		$this->register_work_wall_controls();
 
 		$this->start_controls_section(
 			'section_layout',
@@ -734,12 +786,23 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 			)
 		);
 
+		$this->add_control(
+			'match_page_frame',
+			array(
+				'label'        => esc_html__( 'Match Page Frame', 'foundation-elementor-plus' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => '',
+				'description'  => esc_html__( 'Lines the hero copy up with the site frame (95% width, no max-width). Overrides Inner Content Width.', 'foundation-elementor-plus' ),
+			)
+		);
+
 		$this->add_responsive_control(
 			'content_width',
 			array(
 				'label'      => esc_html__( 'Inner Content Width', 'foundation-elementor-plus' ),
 				'type'       => Controls_Manager::SLIDER,
-				'size_units' => array( '%', 'px' ),
+				'size_units' => array( '%', 'px', 'custom' ),
 				'default'    => array(
 					'unit' => '%',
 					'size' => 95,
@@ -754,7 +817,7 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 						'max' => 1800,
 					),
 				),
-				'description' => esc_html__( 'Choose % for responsive layouts. Pixel widths are available for fixed-width layouts and legacy edits.', 'foundation-elementor-plus' ),
+				'description' => esc_html__( 'Choose % for responsive layouts. Pixel widths are available for fixed-width layouts and legacy edits. Custom accepts CSS such as min(100% - 72px, 1360px) to line up with the sections below.', 'foundation-elementor-plus' ),
 				'selectors'  => array(
 					'{{WRAPPER}} .foundation-inkfire-hero__inner' => 'width: {{SIZE}}{{UNIT}}; max-width: none !important;',
 				),
@@ -1002,6 +1065,145 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 		$this->end_controls_section();
 	}
 
+	/**
+	 * Background mode and the "work wall" tile repeater.
+	 */
+	private function register_work_wall_controls() {
+		$this->start_controls_section(
+			'section_background',
+			array(
+				'label' => esc_html__( 'Background', 'foundation-elementor-plus' ),
+			)
+		);
+
+		$this->add_control(
+			'background_mode',
+			array(
+				'label'   => esc_html__( 'Background Mode', 'foundation-elementor-plus' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'splash',
+				'options' => array(
+					'splash'    => esc_html__( 'Ink splash (fluid)', 'foundation-elementor-plus' ),
+					'work_wall' => esc_html__( 'Work wall (moving tiles)', 'foundation-elementor-plus' ),
+				),
+			)
+		);
+
+		$this->add_control(
+			'wall_notice',
+			array(
+				'type'            => Controls_Manager::RAW_HTML,
+				'raw'             => esc_html__( 'Use real, current Inkfire work only. No stock or AI images. Site screenshots: 1440x900, top of the homepage, no cookie banner, WebP, max 900px wide.', 'foundation-elementor-plus' ),
+				'content_classes' => 'elementor-panel-alert elementor-panel-alert-warning',
+				'condition'       => array( 'background_mode' => 'work_wall' ),
+			)
+		);
+
+		$repeater = new Repeater();
+
+		$repeater->add_control(
+			'tile_type',
+			array(
+				'label'   => esc_html__( 'Tile Type', 'foundation-elementor-plus' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'site',
+				'options' => array(
+					'site'  => esc_html__( 'Site screenshot (browser bar)', 'foundation-elementor-plus' ),
+					'brand' => esc_html__( 'Brand image', 'foundation-elementor-plus' ),
+					'photo' => esc_html__( 'Photo', 'foundation-elementor-plus' ),
+					'logo'  => esc_html__( 'Logo', 'foundation-elementor-plus' ),
+				),
+			)
+		);
+
+		$repeater->add_control(
+			'tile_image',
+			array(
+				'label' => esc_html__( 'Image', 'foundation-elementor-plus' ),
+				'type'  => Controls_Manager::MEDIA,
+			)
+		);
+
+		$repeater->add_control(
+			'tile_label',
+			array(
+				'label'       => esc_html__( 'Label', 'foundation-elementor-plus' ),
+				'type'        => Controls_Manager::TEXT,
+				'label_block' => true,
+				'description' => esc_html__( 'Shown on hover and focus, and used as the link name for screen readers.', 'foundation-elementor-plus' ),
+			)
+		);
+
+		$repeater->add_control(
+			'tile_link',
+			array(
+				'label'       => esc_html__( 'Link', 'foundation-elementor-plus' ),
+				'type'        => Controls_Manager::URL,
+				'dynamic'     => array( 'active' => true ),
+				'placeholder' => 'https://',
+			)
+		);
+
+		$repeater->add_control(
+			'tile_url_text',
+			array(
+				'label'       => esc_html__( 'Address Bar Text', 'foundation-elementor-plus' ),
+				'type'        => Controls_Manager::TEXT,
+				'placeholder' => 'example.co.uk',
+				'condition'   => array( 'tile_type' => 'site' ),
+			)
+		);
+
+		$repeater->add_control(
+			'tile_column',
+			array(
+				'label'   => esc_html__( 'Column', 'foundation-elementor-plus' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => '',
+				'options' => array(
+					''  => esc_html__( 'Auto', 'foundation-elementor-plus' ),
+					'1' => '1',
+					'2' => '2',
+					'3' => '3',
+				),
+			)
+		);
+
+		$this->add_control(
+			'wall_tiles',
+			array(
+				'label'       => esc_html__( 'Wall Tiles', 'foundation-elementor-plus' ),
+				'type'        => Controls_Manager::REPEATER,
+				'fields'      => $repeater->get_controls(),
+				'title_field' => '{{{ tile_label }}}',
+				'condition'   => array( 'background_mode' => 'work_wall' ),
+			)
+		);
+
+		$this->add_control(
+			'wall_label',
+			array(
+				'label'       => esc_html__( 'Wall Name (screen readers)', 'foundation-elementor-plus' ),
+				'type'        => Controls_Manager::TEXT,
+				'label_block' => true,
+				'placeholder' => esc_html__( 'Websites we have built', 'foundation-elementor-plus' ),
+				'condition'   => array( 'background_mode' => 'work_wall' ),
+			)
+		);
+
+		$this->add_control(
+			'wall_pause_text',
+			array(
+				'label'       => esc_html__( 'Pause Button Text', 'foundation-elementor-plus' ),
+				'type'        => Controls_Manager::TEXT,
+				'placeholder' => esc_html__( 'Pause motion', 'foundation-elementor-plus' ),
+				'condition'   => array( 'background_mode' => 'work_wall' ),
+			)
+		);
+
+		$this->end_controls_section();
+	}
+
 	protected function render() {
 		$settings = $this->normalize_content_width_settings( $this->get_settings_for_display() );
 		echo Dark_Animated_Hero_Renderer::render( $this->map_settings_to_atts( $settings ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -1049,10 +1251,14 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 			'eyebrow',
 			'eyebrow_style',
 			'h1_html',
+			'headline_length',
 			'kicker_html',
 			'subhead',
+			'after_actions_html',
 			'btn_text',
 			'btn_url',
+			'primary_button_style',
+			'match_page_frame',
 			'secondary_text',
 			'secondary_url',
 			'palette',
@@ -1086,6 +1292,13 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 			}
 		}
 
+		if ( isset( $settings['background_mode'] ) && 'work_wall' === $settings['background_mode'] ) {
+			$atts['background_mode'] = 'work_wall';
+			$atts['wall_label']      = isset( $settings['wall_label'] ) ? (string) $settings['wall_label'] : '';
+			$atts['wall_pause_text'] = isset( $settings['wall_pause_text'] ) ? (string) $settings['wall_pause_text'] : '';
+			$atts['wall_tiles']      = $this->map_wall_tiles( isset( $settings['wall_tiles'] ) ? $settings['wall_tiles'] : array() );
+		}
+
 		if ( ! empty( $settings['trust_logos'] ) && is_array( $settings['trust_logos'] ) ) {
 			$trust_logo_urls = array();
 
@@ -1101,5 +1314,42 @@ class Dark_Animated_Hero_Widget extends Widget_Base {
 		}
 
 		return $atts;
+	}
+
+	/**
+	 * Normalise repeater rows into plain tile arrays for the renderer.
+	 *
+	 * @param mixed $rows Repeater rows.
+	 * @return array<int, array<string, mixed>>
+	 */
+	private function map_wall_tiles( $rows ) {
+		$tiles = array();
+
+		if ( ! is_array( $rows ) ) {
+			return $tiles;
+		}
+
+		foreach ( $rows as $row ) {
+			$image = isset( $row['tile_image'] ) && is_array( $row['tile_image'] ) ? $row['tile_image'] : array();
+
+			if ( empty( $image['id'] ) && empty( $image['url'] ) ) {
+				continue;
+			}
+
+			$link = isset( $row['tile_link'] ) && is_array( $row['tile_link'] ) ? $row['tile_link'] : array();
+
+			$tiles[] = array(
+				'type'     => isset( $row['tile_type'] ) ? (string) $row['tile_type'] : 'site',
+				'image_id' => ! empty( $image['id'] ) ? (int) $image['id'] : 0,
+				'image'    => ! empty( $image['url'] ) ? (string) $image['url'] : '',
+				'label'    => isset( $row['tile_label'] ) ? (string) $row['tile_label'] : '',
+				'url'      => ! empty( $link['url'] ) ? (string) $link['url'] : '',
+				'external' => ! empty( $link['is_external'] ),
+				'url_text' => isset( $row['tile_url_text'] ) ? (string) $row['tile_url_text'] : '',
+				'column'   => isset( $row['tile_column'] ) ? (int) $row['tile_column'] : 0,
+			);
+		}
+
+		return $tiles;
 	}
 }
