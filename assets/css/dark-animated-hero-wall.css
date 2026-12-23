@@ -969,6 +969,9 @@ a.foundation-inkfire-wall__tile:focus-visible {
     margin-block-start: 1rem;
     color: #fff;
     text-align: start;
+    /* The hero sets pointer-events: none and only re-enables links and buttons,
+       so the summary needs it back or clicks fall through to the section. */
+    pointer-events: auto;
 }
 
 .foundation-inkfire-wall-links summary {
