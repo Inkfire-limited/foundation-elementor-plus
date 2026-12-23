@@ -49,7 +49,29 @@
 		}
 	}
 
+	// Sticky does not work inside a box with overflow hidden/auto. Many themes put
+	// overflow-x: hidden on html/body to stop sideways scrolling; "clip" does the same
+	// job without breaking sticky. Only done on pages that have a stack zone.
+	function unblockSticky() {
+		if ( ! window.CSS || ! CSS.supports || ! CSS.supports( 'overflow-x', 'clip' ) ) {
+			return false;
+		}
+		[ document.documentElement, document.body ].forEach( function ( el ) {
+			var s = window.getComputedStyle( el );
+			if ( 'hidden' === s.overflowX || 'auto' === s.overflowX ) {
+				el.style.overflowX = 'clip';
+			}
+			if ( el === document.body && ( 'auto' === s.overflowY || 'hidden' === s.overflowY ) ) {
+				el.style.overflowY = 'visible';
+			}
+		} );
+		return true;
+	}
+
 	function start() {
+		if ( ! zones().length || ! unblockSticky() ) {
+			return;
+		}
 		pin();
 		window.addEventListener( 'resize', schedule );
 		window.addEventListener( 'load', schedule );
