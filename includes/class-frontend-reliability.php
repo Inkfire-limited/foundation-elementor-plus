@@ -6,6 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 final class Frontend_Reliability {
     public function hooks() {
         add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_header_pin' ) );
+        add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_stack_cards' ) );
         add_filter( 'script_loader_tag', array( $this, 'script_tag' ), 30, 3 );
         add_filter( 'script_loader_src', array( $this, 'script_src' ), 998, 2 );
         add_filter( 'wp_inline_script_attributes', array( $this, 'inline_attributes' ), 30 );
@@ -22,6 +23,21 @@ final class Frontend_Reliability {
         if ( ! file_exists( $file ) ) { return; }
         wp_enqueue_script(
             'foundation-elementor-plus-header-pin',
+            add_query_arg( '_litespeed_rm_qs', '0', FOUNDATION_ELEMENTOR_PLUS_URL . $relative ),
+            array(),
+            (string) filemtime( $file ),
+            true
+        );
+    }
+
+    /** Pin "stack-card" containers inside a "stack-zone" so each card slides over the last (desktop). */
+    public function enqueue_stack_cards() {
+        if ( is_admin() ) { return; }
+        $relative = 'assets/js/stack-cards.js';
+        $file     = FOUNDATION_ELEMENTOR_PLUS_PATH . $relative;
+        if ( ! file_exists( $file ) ) { return; }
+        wp_enqueue_script(
+            'foundation-elementor-plus-stack-cards',
             add_query_arg( '_litespeed_rm_qs', '0', FOUNDATION_ELEMENTOR_PLUS_URL . $relative ),
             array(),
             (string) filemtime( $file ),
