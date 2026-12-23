@@ -61,7 +61,7 @@
       if (send && baseHref && baseHref !== '#') {
         try {
           const url = new URL(baseHref, window.location.href);
-          url.searchParams.set('route', 'web-' + build);
+          url.searchParams.set('route', 'web-' + ( 'small' === build ? 'basic' : build ));
           url.searchParams.set('pages', String(pages));
           if (picked.length) url.searchParams.set('extras', picked.map((id) => id.replace(/^.*-x/, '')).join(','));
           else url.searchParams.delete('extras');
