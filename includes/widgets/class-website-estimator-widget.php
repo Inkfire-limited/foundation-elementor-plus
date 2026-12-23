@@ -295,7 +295,7 @@ class Website_Estimator_Widget extends Widget_Base {
 			array(
 				'label'       => esc_html__( 'Button link (project calculator)', 'foundation-elementor-plus' ),
 				'type'        => Controls_Manager::URL,
-				'default'     => array( 'url' => '/start-a-project/' ),
+				'default'     => array( 'url' => '/quote-form/' ),
 				'dynamic'     => array( 'active' => true ),
 				'description' => esc_html__( 'The choices are added to the link as ?route=web-bespoke&pages=5 and so on, so the calculator can open with them.', 'foundation-elementor-plus' ),
 			)
