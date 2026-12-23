@@ -2,17 +2,17 @@
  * Stack cards (service pages).
  *
  * Cards with the Elementor global class "stack-card" that sit together inside a
- * "stack-zone" container stack on desktop: each card stays pinned while the next
+ * "stack-zone" container stack on desktop and tablet: each card stays pinned while the next
  * one slides over it. A card taller than the screen is pinned by its bottom edge,
  * so all of it is read before the next card covers it.
  *
- * Without this script (or on tablet/phone, or in the Elementor editor) the cards
+ * Without this script (or on phones, or in the Elementor editor) the cards
  * simply scroll. The last card of a zone is never pinned.
  */
 ( function () {
 	'use strict';
 
-	var desktop = window.matchMedia( '(min-width: 1025px)' );
+	var desktop = window.matchMedia( '(min-width: 721px)' );
 	var frame = 0;
 
 	function zones() {
