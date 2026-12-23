@@ -7,6 +7,7 @@ final class Frontend_Reliability {
     public function hooks() {
         add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_header_pin' ) );
         add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_stack_cards' ) );
+        add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_marker_font' ) );
         add_filter( 'script_loader_tag', array( $this, 'script_tag' ), 30, 3 );
         add_filter( 'script_loader_src', array( $this, 'script_src' ), 998, 2 );
         add_filter( 'wp_inline_script_attributes', array( $this, 'inline_attributes' ), 30 );
@@ -42,6 +43,22 @@ final class Frontend_Reliability {
             array(),
             (string) filemtime( $file ),
             true
+        );
+    }
+
+    /**
+     * Self-hosted "Permanent Marker" (SIL OFL) for the hand-written notes on paper cards
+     * (global class "marker-note"). The browser only downloads it when a page uses it.
+     */
+    public function enqueue_marker_font() {
+        if ( is_admin() ) { return; }
+        $relative = 'assets/fonts/permanent-marker-latin.woff2';
+        if ( ! file_exists( FOUNDATION_ELEMENTOR_PLUS_PATH . $relative ) ) { return; }
+        wp_register_style( 'foundation-elementor-plus-marker-font', false, array(), FOUNDATION_ELEMENTOR_PLUS_VERSION );
+        wp_enqueue_style( 'foundation-elementor-plus-marker-font' );
+        wp_add_inline_style(
+            'foundation-elementor-plus-marker-font',
+            '@font-face{font-family:"Permanent Marker";font-style:normal;font-weight:400;font-display:swap;src:url("' . esc_url( FOUNDATION_ELEMENTOR_PLUS_URL . $relative ) . '") format("woff2")}'
         );
     }
 
