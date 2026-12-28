@@ -48,6 +48,8 @@
       if (out) { out.value = pages; out.textContent = pages; }
       range.style.setProperty('--fill', ((pages - min) / Math.max(1, max - min) * 100) + '%');
       totalEl.textContent = fmt(total);
+      if (pillTotal) pillTotal.textContent = fmt(total);
+      if (pillLong) pillLong.textContent = fill(config.float.text, { pages: pages, type: build === 'small' ? config.float.small : config.float.bespoke });
       if (monthlyEl) monthlyEl.textContent = monthly ? fill(text.monthly, { price: fmt(monthly) }) : text.noMonthly;
 
       listEl.textContent = '';
@@ -69,6 +71,49 @@
           send.setAttribute('href', url.toString());
         } catch (_) { /* keep the plain link */ }
       }
+    }
+
+    // Floating price pill: a copy of the widget's <template>, moved to <body> so no
+    // transformed or blurred ancestor (stack cards) traps position: fixed.
+    let pill = null, pillTotal = null, pillLong = null;
+    const tpl = config.float && root.parentElement ? root.parentElement.querySelector('template[data-fwe-float-template]') : null;
+    if (tpl && tpl.content && !document.body.classList.contains('elementor-editor-active')) {
+      pill = tpl.content.firstElementChild ? tpl.content.firstElementChild.cloneNode(true) : null;
+    }
+    if (pill) {
+      pillTotal = pill.querySelector('[data-fwe-float-total]');
+      pillLong = pill.querySelector('[data-fwe-float-long]');
+      document.body.appendChild(pill);
+      life.cleanup(() => pill.remove());
+      let watched = [root];
+      try { if (config.float.hideOn) watched = watched.concat(Array.from(document.querySelectorAll(config.float.hideOn))); } catch (_) { /* bad selector: estimator only */ }
+      // An element counts as on screen only where it is not covered by another
+      // (a pinned stack card under the next one does not count).
+      const onScreen = (el) => {
+        const r = el.getBoundingClientRect();
+        const top = Math.max(0, r.top), bottom = Math.min(window.innerHeight, r.bottom);
+        const left = Math.max(0, r.left), right = Math.min(window.innerWidth, r.right);
+        if (bottom - top < 1 || right - left < 1) return false;
+        const x = (left + right) / 2;
+        for (const y of [top + 2, (top + bottom) / 2, bottom - 2]) {
+          const hit = document.elementFromPoint(x, y);
+          if (hit && !pill.contains(hit) && (el === hit || el.contains(hit) || hit.contains(el))) return true;
+        }
+        return false;
+      };
+      let frame = 0;
+      const update = () => {
+        frame = 0;
+        const show = !watched.some(onScreen);
+        pill.classList.toggle('is-visible', show);
+        if (show) pill.removeAttribute('inert'); else pill.setAttribute('inert', '');
+      };
+      const queue = () => { if (!frame) frame = window.requestAnimationFrame(update); };
+      pill.setAttribute('inert', '');
+      life.listen(window, 'scroll', queue, { passive: true });
+      life.listen(window, 'resize', queue);
+      life.cleanup(() => { if (frame) window.cancelAnimationFrame(frame); });
+      window.setTimeout(queue, 300);
     }
 
     life.listen(root, 'input', calc);

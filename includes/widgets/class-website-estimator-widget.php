@@ -312,6 +312,35 @@ class Website_Estimator_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		$this->start_controls_section(
+			'section_float',
+			array( 'label' => esc_html__( 'Floating price pill', 'foundation-elementor-plus' ) )
+		);
+		$this->add_control(
+			'float_show',
+			array(
+				'label'        => esc_html__( 'Show the floating price pill', 'foundation-elementor-plus' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => '',
+				'description'  => esc_html__( 'A small pill fixed to the bottom of the screen with the current estimate and a button back to the estimator. It hides while the estimator or any of the parts below are on screen.', 'foundation-elementor-plus' ),
+			)
+		);
+		$this->text_control( 'float_text', 'Text after the price', 'for a {pages}-page {type} site', '{pages} is the number of pages, {type} is small or bespoke. Hidden on phones.' );
+		$this->text_control( 'float_small_word', 'Word for {type}: small', 'small' );
+		$this->text_control( 'float_bespoke_word', 'Word for {type}: bespoke', 'bespoke' );
+		$this->text_control( 'float_button_text', 'Button text', 'See prices' );
+		$this->add_control(
+			'float_button_link',
+			array(
+				'label'   => esc_html__( 'Button link', 'foundation-elementor-plus' ),
+				'type'    => Controls_Manager::URL,
+				'default' => array( 'url' => '#pricing' ),
+			)
+		);
+		$this->text_control( 'float_hide_on', 'Hide while these are on screen (CSS selectors)', '.foundation-inkfire-splash, .opt-cta-row, #start', 'The estimator itself always hides the pill. Separate selectors with commas.' );
+		$this->end_controls_section();
+
+		$this->start_controls_section(
 			'section_layout',
 			array( 'label' => esc_html__( 'Layout', 'foundation-elementor-plus' ) )
 		);
@@ -486,6 +515,14 @@ class Website_Estimator_Widget extends Widget_Base {
 			),
 			'plans'   => array_column( $plans, 'price' ),
 		);
+		if ( 'yes' === ( $s['float_show'] ?? '' ) ) {
+			$config['float'] = array(
+				'text'    => (string) ( $s['float_text'] ?? '' ),
+				'small'   => (string) ( $s['float_small_word'] ?? 'small' ),
+				'bespoke' => (string) ( $s['float_bespoke_word'] ?? 'bespoke' ),
+				'hideOn'  => (string) ( $s['float_hide_on'] ?? '' ),
+			);
+		}
 
 		$per_page_small   = self::fill( $s['per_page_text'], array( '{platform}' => self::money( $platform ), '{per_page}' => self::money( $small ) ) );
 		$per_page_bespoke = self::fill( $s['per_page_text'], array( '{platform}' => self::money( $platform ), '{per_page}' => self::money( $design + $dev ) ) );
@@ -556,5 +593,18 @@ class Website_Estimator_Widget extends Widget_Base {
 			</div>
 		</form>
 		<?php
+		if ( 'yes' === ( $s['float_show'] ?? '' ) ) :
+			$flink = $s['float_button_link'] ?? array();
+			$fhref = ! empty( $flink['url'] ) ? $flink['url'] : '#';
+			$ftext = self::fill( $s['float_text'] ?? '', array( '{pages}' => $pages, '{type}' => 'small' === $type ? ( $s['float_small_word'] ?? 'small' ) : ( $s['float_bespoke_word'] ?? 'bespoke' ) ) );
+			?>
+			<template data-fwe-float-template>
+				<div class="fwe-float" data-fwe-float>
+					<p class="fwe-float-text"><strong data-fwe-float-total><?php echo esc_html( self::money( $total ) ); ?></strong> <span class="fwe-float-long" data-fwe-float-long><?php echo esc_html( $ftext ); ?></span></p>
+					<a class="fwe-float-btn" href="<?php echo esc_url( $fhref ); ?>"><?php echo esc_html( $s['float_button_text'] ?? 'See prices' ); ?></a>
+				</div>
+			</template>
+			<?php
+		endif;
 	}
 }
