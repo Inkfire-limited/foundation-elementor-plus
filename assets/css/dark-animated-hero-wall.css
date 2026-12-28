@@ -1080,3 +1080,9 @@ a.foundation-inkfire-wall__tile:focus-visible {
     clip-path: inset(50%);
     white-space: nowrap;
 }
+
+/* Space between the award icons and their text, even if the theme resets the list item layout. */
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-recognition .foundation-inkfire-laurel,
+.foundation-inkfire-splash.foundation-inkfire-splash--work-wall .foundation-inkfire-recognition .foundation-inkfire-star {
+    margin-inline-end: .45rem;
+}
