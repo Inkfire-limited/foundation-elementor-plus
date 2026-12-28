@@ -435,10 +435,6 @@
         font-size: .96rem;
     }
 
-    .foundation-team-deck__next {
-        width: 100%;
-        justify-content: center;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
