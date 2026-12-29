@@ -238,9 +238,14 @@
     min-width: 0;
 }
 
+/* Cards share one grid cell, so the deck is as tall as the tallest card
+   plus room for the tilted cards behind (no fixed height, no empty gap). */
 .foundation-team-deck__deck {
     position: relative;
-    height: 680px;
+    display: grid;
+    height: auto;
+    padding: 10px 0 64px;
+    box-sizing: border-box;
 }
 
 .foundation-team-deck__card {
@@ -248,15 +253,16 @@
     --y: 0px;
     --r: 0deg;
     --s: 1;
-    position: absolute;
-    top: 10px;
-    left: 50%;
+    position: relative;
+    grid-area: 1 / 1;
+    justify-self: center;
+    align-self: start;
     width: min(430px, 92%);
     box-sizing: border-box;
     margin: 0;
     padding: 12px 12px 1.6rem;
     border-radius: 40px;
-    transform: translateX(-50%) translate(var(--x), var(--y)) rotate(var(--r)) scale(var(--s));
+    transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(var(--s));
     transform-origin: 50% 90%;
     transition: transform .75s cubic-bezier(.2, .85, .2, 1), opacity .4s ease, box-shadow .4s ease;
     box-shadow: 0 30px 60px rgba(0, 0, 0, .28);
@@ -399,27 +405,11 @@
         grid-template-columns: 1fr;
     }
 
-    /* Cards share one grid cell, so the deck is as tall as the tallest
-       card plus room for the tilted cards behind. A fixed height left a
-       big empty gap under short cards. */
     .foundation-team-deck__deck {
-        display: grid;
         width: 100%;
         max-width: 520px;
-        height: auto;
         margin-inline: auto;
-        padding: 10px 0 56px;
-        box-sizing: border-box;
-    }
-
-    .foundation-team-deck__card {
-        position: relative;
-        top: auto;
-        left: auto;
-        grid-area: 1 / 1;
-        justify-self: center;
-        align-self: start;
-        transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(var(--s));
+        padding-bottom: 56px;
     }
 }
 
