@@ -79,6 +79,11 @@ final class Widget_Registry {
 				'title'       => 'Foundation Website Estimator',
 				'description' => 'Small or bespoke website, pages slider, extras and hosting, with a live planning total from the project calculator prices.',
 			),
+			'foundation-mini-calculator' => array(
+				'class'       => Widgets\Mini_Calculator_Widget::class,
+				'title'       => 'Foundation Mini Calculator',
+				'description' => 'Small service price calculator: care plans, tick boxes, number steppers, one-off or monthly, hourly rate x hours, with a live planning total.',
+			),
 			'foundation-inkfire-linktree' => array(
 				'class'       => Widgets\Inkfire_Linktree_Widget::class,
 				'title'       => 'Inkfire Linktree',
@@ -118,6 +123,7 @@ final class Widget_Registry {
 		require_once FOUNDATION_ELEMENTOR_PLUS_PATH . 'includes/widgets/class-live-events-widget.php';
 		require_once FOUNDATION_ELEMENTOR_PLUS_PATH . 'includes/widgets/class-team-loop-widget.php';
 		require_once FOUNDATION_ELEMENTOR_PLUS_PATH . 'includes/widgets/class-website-estimator-widget.php';
+		require_once FOUNDATION_ELEMENTOR_PLUS_PATH . 'includes/widgets/class-mini-calculator-widget.php';
 		require_once FOUNDATION_ELEMENTOR_PLUS_PATH . 'includes/widgets/class-inkfire-linktree-widget.php';
 		require_once FOUNDATION_ELEMENTOR_PLUS_PATH . 'includes/widgets/class-rubiks-gallery-widget.php';
 		require_once FOUNDATION_ELEMENTOR_PLUS_PATH . 'includes/widgets/class-sender-newsletter-widget.php';
@@ -163,6 +169,7 @@ final class Widget_Registry {
 				'foundation-elementor-plus-live-events'      => 'assets/css/live-events.css',
 				'foundation-elementor-plus-team-loop'        => 'assets/css/team-loop.css',
 				'foundation-elementor-plus-website-estimator' => 'assets/css/website-estimator.css',
+				'foundation-elementor-plus-mini-calculator' => 'assets/css/mini-calculator.css',
 				'foundation-elementor-plus-rubiks-gallery'   => 'assets/css/rubiks-gallery.css',
 				'foundation-elementor-plus-sender-newsletter' => 'assets/css/sender-newsletter.css',
 			),
@@ -186,6 +193,7 @@ final class Widget_Registry {
 				'foundation-elementor-plus-live-events'      => array( 'path' => 'assets/js/reliable/live-events.js', 'deps' => array( 'foundation-elementor-plus-runtime' ) ),
 				'foundation-elementor-plus-team-loop'        => array( 'path' => 'assets/js/reliable/team-loop.js', 'deps' => array( 'foundation-elementor-plus-runtime' ) ),
 				'foundation-elementor-plus-website-estimator' => array( 'path' => 'assets/js/reliable/website-estimator.js', 'deps' => array( 'foundation-elementor-plus-runtime' ) ),
+				'foundation-elementor-plus-mini-calculator' => array( 'path' => 'assets/js/reliable/mini-calculator.js', 'deps' => array( 'foundation-elementor-plus-runtime' ) ),
 				'foundation-elementor-plus-rubiks-gallery'   => array(
 					'path' => 'assets/js/reliable/rubiks-gallery.js',
 					'deps' => array( 'foundation-elementor-plus-lottie', 'foundation-elementor-plus-runtime' ),
