@@ -399,11 +399,27 @@
         grid-template-columns: 1fr;
     }
 
+    /* Cards share one grid cell, so the deck is as tall as the tallest
+       card plus room for the tilted cards behind. A fixed height left a
+       big empty gap under short cards. */
     .foundation-team-deck__deck {
+        display: grid;
         width: 100%;
         max-width: 520px;
-        height: 640px;
+        height: auto;
         margin-inline: auto;
+        padding: 10px 0 56px;
+        box-sizing: border-box;
+    }
+
+    .foundation-team-deck__card {
+        position: relative;
+        top: auto;
+        left: auto;
+        grid-area: 1 / 1;
+        justify-self: center;
+        align-self: start;
+        transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(var(--s));
     }
 }
 
@@ -414,7 +430,7 @@
     }
 
     .foundation-team-deck__deck {
-        height: 620px;
+        padding-bottom: 44px;
     }
 
     /* Smaller width, offsets and tilt so the cards behind stay inside the
