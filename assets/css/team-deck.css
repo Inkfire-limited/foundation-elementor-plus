@@ -63,6 +63,10 @@
     box-decoration-break: clone;
 }
 
+.foundation-team-deck__lede + .foundation-team-deck__lede {
+    margin-top: .8rem;
+}
+
 .foundation-team-deck__lede {
     margin: 1.2rem 0 0;
     max-width: 520px;

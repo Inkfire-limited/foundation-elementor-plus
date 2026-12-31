@@ -103,6 +103,7 @@ class Team_Deck_Widget extends Widget_Base {
 				'label'   => esc_html__( 'Intro Text', 'foundation-elementor-plus' ),
 				'type'    => Controls_Manager::TEXTAREA,
 				'rows'    => 5,
+				'description' => esc_html__( 'Leave an empty line between paragraphs.', 'foundation-elementor-plus' ),
 				'default' => 'Inkfire is disabled-led. Our lived experience shapes how we communicate, plan and solve problems, alongside the specialist skills we bring to your project. Clear explanations, realistic priorities and room for different access needs are part of the work, not extras.',
 			)
 		);
@@ -593,7 +594,9 @@ class Team_Deck_Widget extends Widget_Base {
 				<?php endif; ?>
 
 				<?php if ( '' !== trim( (string) ( $settings['lede'] ?? '' ) ) ) : ?>
-					<p class="foundation-team-deck__lede"><?php echo wp_kses_post( $settings['lede'] ); ?></p>
+					<?php foreach ( preg_split( '/\R\s*\R/', trim( (string) $settings['lede'] ) ) as $lede_para ) : ?>
+						<p class="foundation-team-deck__lede"><?php echo wp_kses_post( trim( $lede_para ) ); ?></p>
+					<?php endforeach; ?>
 				<?php endif; ?>
 
 				<?php if ( count( $cards ) > 1 ) : ?>
