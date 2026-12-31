@@ -289,7 +289,18 @@ class Mini_Calculator_Widget extends Widget_Base {
 				'description'  => esc_html__( 'A small pill fixed to the bottom of the screen with the current estimate and a button back to the calculator. It hides while the calculator or any of the parts below are on screen.', 'foundation-elementor-plus' ),
 			)
 		);
-		$this->text_control( 'float_text', 'Text after the price', '{service}', '{service} is the service name. Hidden on phones.' );
+		$this->add_control(
+			'float_show_total',
+			array(
+				'label'        => esc_html__( 'Show the price in the pill', 'foundation-elementor-plus' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
+				'description'  => esc_html__( 'Turn off on hub pages: the pill then shows only the text below, in bold, and a button (for example "Web & Accessibility" and "Find your service").', 'foundation-elementor-plus' ),
+				'condition'    => array( 'float_show' => 'yes' ),
+			)
+		);
+		$this->text_control( 'float_text', 'Text after the price', '{service}', '{service} is the service name. Hidden on phones when the price is shown.' );
 		$this->text_control( 'float_button_text', 'Button text', 'See prices' );
 		$this->add_control(
 			'float_button_link',
@@ -511,7 +522,11 @@ class Mini_Calculator_Widget extends Widget_Base {
 			?>
 			<template data-fwe-float-template>
 				<div class="fwe-float" data-fwe-float>
-					<p class="fwe-float-text"><strong data-fwe-float-total><?php echo esc_html( $total_text ); ?></strong> <span class="fwe-float-long"><?php echo esc_html( $ftext ); ?></span></p>
+					<?php if ( 'no' === ( $s['float_show_total'] ?? 'yes' ) || '' === ( $s['float_show_total'] ?? 'yes' ) ) : ?>
+						<p class="fwe-float-text"><strong><?php echo esc_html( $ftext ); ?></strong></p>
+					<?php else : ?>
+						<p class="fwe-float-text"><strong data-fwe-float-total><?php echo esc_html( $total_text ); ?></strong> <span class="fwe-float-long"><?php echo esc_html( $ftext ); ?></span></p>
+					<?php endif; ?>
 					<a class="fwe-float-btn" href="<?php echo esc_url( $fhref ); ?>"><?php echo esc_html( $s['float_button_text'] ?? 'See prices' ); ?></a>
 				</div>
 			</template>
